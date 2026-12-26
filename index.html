@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Two Thumbs duel games</title>
-<meta name="claude:search" content="Two Thumbs is a set of thirty quick two-player duels on one phone: air hockey, tanks, football, racing, bomb tag, dice, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a daily duel, and mastery stars and coins that unlock hats. Bright yellow, red and blue cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
+<meta name="claude:search" content="Two Thumbs is a set of thirty quick two-player duels on one phone: air hockey, tanks, football, racing, bomb tag, dice, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
-:root{color-scheme:light;--sun:#ffc928;--ink:#1c1546;--red:#f8412f;--blue:#1f5eff;--paper:#fff8e3}
+:root{color-scheme:light;--sun:#ffc20e;--ink:#3b0d0a;--red:#e3231c;--floor:#c4161c;--deep:#8c0c12;--paper:#fff8e3}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--sun);color:var(--ink);font:700 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:var(--red);color:var(--ink);font:700 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 h1,h2,h3,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;margin:0;line-height:1.05}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
@@ -18,17 +18,17 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 
 <style>
 #home{position:relative;min-height:100%;display:flex;flex-direction:column}
-#poster{display:block;width:100%;height:clamp(190px,34vh,340px);background:var(--sun)}
-.floor{background:var(--ink);color:var(--paper);flex:1;padding:18px 16px 32px}
+#poster{display:block;width:100%;height:clamp(190px,34vh,340px);background:var(--red)}
+.floor{background:var(--floor);color:var(--paper);flex:1;padding:18px 16px 32px}
 .in{max-width:760px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:end;gap:12px}
 h1{font-size:clamp(36px,10vw,52px)}
 .top p{margin:4px 0 0}
 #tally{text-align:center;padding:0 4px;flex:none}
 #tally b{font:400 28px/1 "Lilita One",sans-serif;display:block}
-#tally .r{color:#ff7a6b}#tally .b{color:#7ea2ff}
+#tally{background:var(--ink);border-radius:16px;padding:8px 12px}#tally .r{color:#ff6f62}#tally .b{color:var(--sun)}
 #tally small{font-size:13px;text-decoration:underline}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#332a6b;border-radius:14px;padding:4px;margin-top:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--deep);border-radius:14px;padding:4px;margin-top:14px}
 .seg button{border-radius:11px}
 .seg [aria-pressed=true]{background:var(--sun);color:var(--ink);font-weight:900}
 #lvl{margin-top:8px}#lvl button{font-size:15px}
@@ -38,30 +38,30 @@ h1{font-size:clamp(36px,10vw,52px)}
 .tile:active{transform:scale(.96)}
 .tile svg{display:block;width:100%}
 .tile span{display:block;padding:8px 12px 5px;font:400 19px/1.1 "Lilita One",sans-serif}
-.cup{width:100%;margin-top:14px;background:var(--red);color:#fff;border-radius:18px;padding:12px 16px;font:400 22px/1.1 "Lilita One",sans-serif}
+.cup{width:100%;margin-top:14px;background:var(--sun);color:var(--ink);border-radius:18px;padding:12px 16px;font:400 22px/1.1 "Lilita One",sans-serif}
 .cup small{display:block;font:700 15px/1.3 Nunito,sans-serif;margin-top:2px}
 .aud{position:absolute;left:12px;top:10px;display:flex;gap:6px;z-index:1}
-[data-aud]{background:var(--ink);color:var(--paper);border-radius:12px;padding:0 12px;font-size:15px}
-[data-aud][aria-pressed=false]{opacity:.55;text-decoration:line-through}
+[data-aud]{background:var(--ink);color:var(--paper);border-radius:14px;width:44px;height:44px;padding:0;display:grid;place-items:center}
+[data-aud] svg{width:26px;height:26px}[data-aud] .sl{display:none}[data-aud][aria-pressed=false]{color:#c99a92}[data-aud][aria-pressed=false] .sl{display:block}[data-aud][aria-pressed=false] .on{display:none}
 .gh{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
-#any{background:#332a6b;border-radius:14px;padding:0 16px}.mst{margin:2px 0 0}#cat{margin-top:10px}#cat button{padding:0;font-size:15px}
+#any{background:var(--deep);border-radius:14px;padding:0 16px}.mst{margin:2px 0 0}#cat{margin-top:10px}#cat button{padding:0;font-size:15px}
 .tile em{display:flex;gap:4px;padding:0 12px 11px}.tile em i{width:15px;height:15px;background:#d8cfb4;clip-path:polygon(50% 0,63% 34%,100% 37%,71% 60%,81% 97%,50% 76%,19% 97%,29% 60%,0 37%,37% 34%)}.tile em i.on{background:#f59b00}
-#daily{width:100%;margin-top:14px;background:var(--sun);color:var(--ink);border-radius:18px;padding:12px 16px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+#daily{width:100%;margin-top:14px;background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 16px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
 #daily b{font:400 20px/1.1 "Lilita One",sans-serif}#daily i{font:400 20px/1 "Lilita One",sans-serif}
-#daily u{grid-column:1/-1;height:10px;border-radius:5px;background:#e0a500;margin-top:6px;overflow:hidden}#daily u s{display:block;height:100%;background:var(--red)}
+#daily u{grid-column:1/-1;height:10px;border-radius:5px;background:#ecd9b4;margin-top:6px;overflow:hidden}#daily u s{display:block;height:100%;background:var(--red)}
 #ward{margin-top:26px}#ward .top b{font:400 24px/1 "Lilita One",sans-serif;color:var(--sun);flex:none}
-#who button[data-v="0"][aria-pressed=true]{background:var(--blue);color:#fff}#who button[data-v="1"][aria-pressed=true]{background:var(--red);color:#fff}
+#who button[data-v="0"][aria-pressed=true]{background:var(--sun);color:var(--ink)}#who button[data-v="1"][aria-pressed=true]{background:var(--red);color:#fff}
 #hats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:10px}
-#hats button{background:#332a6b;border-radius:18px;padding:6px 4px 10px;font-size:15px;line-height:1.2}
+#hats button{background:var(--deep);border-radius:18px;padding:6px 4px 10px;font-size:15px;line-height:1.2}
 #hats button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 #hats canvas{width:84px;height:84px;margin:auto}#hats small{display:block;font-size:14px;color:var(--sun)}#hats [aria-pressed=true] small{color:inherit}
 #hats .no{animation:no .3s}@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
 <main id="home">
-<div class="aud"><button data-aud="mus">Music</button><button data-aud="snd">Sounds</button></div>
-<svg id="poster" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A red thumb and a blue thumb with faces, squaring up from opposite ends">
-<path d="M-400 240L800 0V-200H-400z" fill="#ffd95c"/>
-<path d="M200 120L-60 60M200 120L460 40M200 120L-40 200M200 120L440 190M200 120L150 -40M200 120L250 280" stroke="#ffb400" stroke-width="22"/>
+<div class="aud"><button data-aud="mus" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.5V5.5L19 3.5V15.5" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 9L19 7" stroke="currentColor" stroke-width="2.4"/><ellipse cx="6.4" cy="17.8" rx="3.1" ry="2.6" fill="currentColor"/><ellipse cx="16.4" cy="15.8" rx="3.1" ry="2.6" fill="currentColor"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button data-aud="snd" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9.2h3.6L12 4.6v14.8l-5.4-4.6H3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="on" d="M15.3 9a4.2 4.2 0 0 1 0 6M17.8 6.2a8.2 8.2 0 0 1 0 11.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+<svg id="poster" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A red thumb and a yellow thumb with faces, squaring up from opposite ends">
+<path d="M232 -200H900V440H168z" fill="#ffc20e"/>
+<path d="M200 120L-60 60M200 120L460 40M200 120L-40 200M200 120L440 190M200 120L150 -40M200 120L250 280" stroke="#fff" stroke-opacity=".2" stroke-width="22"/>
 <path d="M200 62l13 33 33-17-13 34 36 9-34 16 19 31-36-10-6 37-19-32-27 26 5-37-37 3 28-25-29-23 37-2z" fill="#fff8e3"/>
 <g id="tb" transform="translate(98 74) rotate(9)"></g>
 <g id="tr" transform="translate(302 166) rotate(189)"></g>
@@ -78,32 +78,33 @@ h1{font-size:clamp(36px,10vw,52px)}
 <div class="seg" id="cat"><button data-v="All">All</button><button data-v="Action">Action</button><button data-v="Sport">Sport</button><button data-v="Brain">Brain</button><button data-v="Quick">Quick</button></div>
 <div id="grid"></div>
 <div id="ward"><div class="top"><div><h2>Hats</h2><p>Every duel earns coins. Winning earns more.</p></div><b id="coins"></b></div>
-<div class="seg" id="who"><button data-v="0">Blue</button><button data-v="1">Red</button></div><div id="hats"></div></div>
+<div class="seg" id="who"><button data-v="0">Yellow</button><button data-v="1">Red</button></div><div id="hats"></div></div>
 </div></div>
 </main>
 
 <style>
 #play{position:fixed;inset:0;background:var(--ink);display:flex;flex-direction:column;align-items:center;overscroll-behavior:none}
 .bar{width:100%;max-width:560px;height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;color:var(--paper);padding:0 8px}
-.bar button{padding:0 12px}.bar h2{font-size:19px}
+.bar button{padding:0 12px}.bar [data-aud]{padding:0;background:#6b211b}.bar h2{font-size:19px}
 #stage{position:relative;flex:1;width:100%;min-height:0;display:flex;justify-content:center}
 canvas{display:block;touch-action:none;outline:0}
-.ov{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center;background:#1c1546b8;padding:14px}
-.card{width:min(340px,100%);border-radius:24px;padding:18px;text-align:center;color:#fff;background:var(--blue)}
-.card.r{background:var(--red)}.flip{transform:rotate(180deg)}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center;background:#3b0d0ab8;padding:14px}
+.card{width:min(340px,100%);border-radius:24px;padding:18px;text-align:center;color:var(--ink);background:var(--sun)}
+.card.r{background:var(--red);color:#fff}.flip{transform:rotate(180deg)}
 .card h3{font-size:28px}.card p{margin:6px 0 12px}
 .card button{background:#fff;color:var(--ink);border-radius:14px;padding:10px 18px;font-weight:900;min-width:120px}
-.card button.ok{background:var(--sun)}
+.card button.ok{background:var(--ink);color:#fff}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 </style>
 <section id="play" hidden>
-<div class="bar"><button id="pause">Pause</button><h2 id="gname"></h2><span class="row" style="flex-wrap:nowrap;gap:6px"><button data-aud="mus">Music</button><button data-aud="snd">Sounds</button></span></div>
+<div class="bar"><button id="pause">Pause</button><h2 id="gname"></h2><span class="row" style="flex-wrap:nowrap;gap:6px"><button data-aud="mus" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.5V5.5L19 3.5V15.5" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 9L19 7" stroke="currentColor" stroke-width="2.4"/><ellipse cx="6.4" cy="17.8" rx="3.1" ry="2.6" fill="currentColor"/><ellipse cx="16.4" cy="15.8" rx="3.1" ry="2.6" fill="currentColor"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button data-aud="snd" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9.2h3.6L12 4.6v14.8l-5.4-4.6H3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="on" d="M15.3 9a4.2 4.2 0 0 1 0 6M17.8 6.2a8.2 8.2 0 0 1 0 11.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></span></div>
 <div id="stage"><canvas id="c" tabindex="0"></canvas><div class="ov" id="ov" hidden></div></div>
 </section>
 
 <script>
-const $=i=>document.getElementById(i),RED='#f8412f',BLUE='#1f5eff',INK='#1c1546',SUN='#ffc928',PAPER='#fff8e3';
-const COL=[BLUE,RED],NAME=['Blue','Red'];
+const $=i=>document.getElementById(i),RED='#e3231c',YEL='#ffc20e',INK='#3b0d0a',SUN='#25cdb4',PAPER='#fff8e3';
+const COL=[YEL,RED],NAME=['Yellow','Red'],ON=[INK,'#fff']; // ON: text colour that reads on each player's colour
+/* SUN is the mint accent for items, highlights and countdowns; players own yellow and red */
 /* ---------- saved settings ---------- */
 let P={mode:'two',lvl:1,snd:true,mus:true,two:[0,0],bot:[0,0],coins:30,own:[0],hat:[0,0],streak:0,best:0,day:{d:'',n:0},beat:{}};
 try{P={...P,...JSON.parse(localStorage.getItem('twothumbs')||'{}')}}catch(e){}
@@ -205,7 +206,7 @@ const mood=[0,0];
 /* a round fighter; look = angle the eyes point */
 function face(X,Y,r,p,look,up=p&&bots[1]<0?Math.PI:0,hat=P.hat[p],a0=1){
   const c=COL[p],m=mood[p],jump=m>0?-Math.abs(Math.sin(performance.now()/90))*r*.35:0;Y+=up?-jump:jump;
-  disc(X+r*.12,Y+r*.2,r,'#1c154633');disc(X,Y,r,p?'#c22a1b':'#1541c4');
+  disc(X+r*.12,Y+r*.2,r,'#3b0d0a33');disc(X,Y,r,p?'#9c1310':'#c98500');
   x.save();x.beginPath();x.arc(X,Y,r,0,TAU);x.clip();disc(X-r*.13,Y-r*.15,r,c);x.restore();
   x.save();x.translate(X,Y);x.rotate(up);const a=look-up;x.strokeStyle=INK;x.lineWidth=r*.11;x.lineCap='round';
   const shut=(performance.now()/1000+p*1.4)%3.4<.11;
@@ -224,7 +225,7 @@ let parts=[],floats=[],shake=0,freeze=0;const calm=matchMedia('(prefers-reduced-
 function burst(X,Y,n,cols,v=200,life=.6,g=0){if(calm)return;while(n--&&parts.length<260){const a=Math.random()*TAU,s=v*rnd(.3,1);parts.push({x:X,y:Y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:life*rnd(.6,1),l:life,r:rnd(2.5,6),c:cols[Math.random()*cols.length|0],g,q:Math.random()*TAU})}}
 const jolt=n=>{if(!calm)shake=Math.max(shake,n)};
 const say=(s,X,Y,p,c='#fff',z=26)=>floats.push({s,x:X,y:Y,p,c,z,t:1.1});
-const CONF=[RED,BLUE,SUN,'#19a7a0','#e0499a','#fff'];
+const CONF=[RED,YEL,SUN,'#19a7a0','#e0499a','#fff'];
 function confetti(p){for(let i=0;i<8;i++)burst(rnd(20,W-20),p&&bots[1]<0?H*.7:H*.3,14,CONF,330,1.9,p&&bots[1]<0?-300:300)}
 function fxStep(dt){
   for(const o of parts){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vy+=o.g*dt;o.vx*=1-1.6*dt;o.vy*=1-1.6*dt;o.t-=dt;o.q+=dt*7}
@@ -243,13 +244,13 @@ function powStep(dt,kinds,touch,A){
   if(!S.it){if((S.ni-=dt)<=0){S.it={k:kinds[Math.random()*kinds.length|0],x:rnd(60,W-60),y:H/2+rnd(-1,1)*(A||70),t:0};sfx('pop')}return}
   const o=S.it;o.t+=dt;if(o.t>9){S.it=null;S.ni=rnd(2,4);return}
   const p=touch(o);if(p!==0&&p!==1)return;
-  S.it=null;S.ni=rnd(5,8);S.pw[p][o.k]=o.k==='ghost'?3.5:7;sfx('item');buzz(20);burst(o.x,o.y,18,[SUN,'#fff',COL[p]],230);say(POW[o.k]+'!',o.x,o.y,p,p?'#ffb3aa':'#b9ceff');
+  S.it=null;S.ni=rnd(5,8);S.pw[p][o.k]=o.k==='ghost'?3.5:7;sfx('item');buzz(20);burst(o.x,o.y,18,[SUN,'#fff',COL[p]],230);say(POW[o.k]+'!',o.x,o.y,p,p?'#ffb3aa':'#ffe79a');
   if(o.k==='wipe')for(const t of S.s){for(const q of t.pts)if(q&&Math.random()<.12)burst(q.x,q.y,1,['#fff'],90);t.pts=[]}
   if(o.k==='twin'){const b=S.bs[0];S.bs.push({x:b.x,y:b.y,vx:-b.vx||120,vy:b.vy})}
 }
 function powDraw(){
   const o=S.it;if(!o||o.t>7.5&&o.t*8%2<1)return;const r=18+Math.sin(o.t*6)*1.5;x.save();x.translate(o.x,o.y);
-  disc(2,5,r,'#1c154633');disc(0,0,r,'#e0499a');disc(0,0,r-4,'#fff');x.strokeStyle=x.fillStyle=INK;x.lineWidth=3.5;x.lineCap=x.lineJoin='round';x.beginPath();
+  disc(2,5,r,'#3b0d0a33');disc(0,0,r,'#e0499a');disc(0,0,r-4,'#fff');x.strokeStyle=x.fillStyle=INK;x.lineWidth=3.5;x.lineCap=x.lineJoin='round';x.beginPath();
   if(o.k==='big'||o.k==='heavy'){x.moveTo(0,8);x.lineTo(0,-7);x.moveTo(-6,-1);x.lineTo(0,-8);x.lineTo(6,-1);x.stroke()}
   else if(o.k==='wide'||o.k==='long'){x.moveTo(-9,0);x.lineTo(9,0);x.moveTo(-5,-4);x.lineTo(-9,0);x.lineTo(-5,4);x.moveTo(5,-4);x.lineTo(9,0);x.lineTo(5,4);x.stroke()}
   else if(o.k==='twin'){disc(-5,0,4.5,INK);disc(5,0,4.5,INK)}
@@ -277,7 +278,7 @@ function point(p,n=1,msg){
 }
 /* ---------- games ---------- */
 const games=[
-{id:'hockey',c:'Sport',name:'Air hockey',goal:5,bg:'#dff0ff',how:'Drag your striker. Knock the puck into the far goal. Hit pink bubbles for power-ups.',keys:'arrow keys or WASD',
+{id:'hockey',c:'Sport',name:'Air hockey',goal:5,bg:'#fff1d9',how:'Drag your striker. Knock the puck into the far goal. Hit pink bubbles for power-ups.',keys:'arrow keys or WASD',
  init(){S.m=[{x:W/2,y:H-90},{x:W/2,y:90}].map(m=>({...m,tx:m.x,ty:m.y,vx:0,vy:0}));
   pows();S.lt=lastScorer;S.tr=[];S.at=null;S.k={x:W/2,y:H/2+(score[0]+score[1]?(lastScorer?70:-70):0),vx:0,vy:0};S.slow=0},
  drag(p,X,Y){S.m[p].tx=X;S.m[p].ty=Y+(p?34:-34)},
@@ -304,21 +305,21 @@ const games=[
   const e=k.y<H/2?1:0,g=this.gw(e),pvx=k.vx,pvy=k.vy,inG=Math.abs(k.x-W/2)<g-q*.6;
   if(k.x<q){k.x=q;k.vx=Math.abs(k.vx)*.9}if(k.x>W-q){k.x=W-q;k.vx=-Math.abs(k.vx)*.9}
   if(!inG||k.y>q&&k.y<H-q){if(k.y<q){k.y=q;k.vy=Math.abs(k.vy)*.9}if(k.y>H-q){k.y=H-q;k.vy=-Math.abs(k.vy)*.9}}
-  if((pvx*k.vx<0||pvy*k.vy<0)&&hyp(pvx,pvy)>70){sfx('wall',hyp(pvx,pvy));burst(k.x,k.y,4,['#8cc4f5','#fff'],120,.3)}
+  if((pvx*k.vx<0||pvy*k.vy<0)&&hyp(pvx,pvy)>70){sfx('wall',hyp(pvx,pvy));burst(k.x,k.y,4,['#efb586','#fff'],120,.3)}
   if(k.y<-q)point(0);else if(k.y>H+q)point(1);
   for(const p of[0,1]){const m=S.m[p],r=this.R(p),dx=m.x-k.x,dy=m.y-k.y,d=hyp(dx,dy)||1;if(d<r+q-.5){m.x=cl(k.x+dx/d*(r+q),r,W-r);m.y=cl(k.y+dy/d*(r+q),r,H-r)}}
   const v=hyp(k.vx,k.vy);if(v>880){k.vx*=880/v;k.vy*=880/v}
   /* a puck that stays put is pinned or dead: bots back off, then it returns to the middle */
   S.at??={x:k.x,y:k.y};if(hyp(k.x-S.at.x,k.y-S.at.y)>30){S.at={x:k.x,y:k.y};S.slow=0}else S.slow+=dt;
   if(S.slow>4.5){k.x=W/2;k.y=H/2;k.vx=k.vy=0;S.slow=0}},
- draw(){x.strokeStyle='#8cc4f5';x.lineWidth=5;x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.moveTo(W/2+56,H/2);x.arc(W/2,H/2,56,0,TAU);x.stroke();
+ draw(){x.strokeStyle='#efb586';x.lineWidth=5;x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.moveTo(W/2+56,H/2);x.arc(W/2,H/2,56,0,TAU);x.stroke();
   x.beginPath();x.arc(W/2,0,84,0,Math.PI);x.moveTo(W/2+84,H);x.arc(W/2,H,84,0,Math.PI,true);x.stroke();
-  {const a=this.gw(1),b=this.gw(0);box(W/2-a,-8,a*2,18,8,RED);box(W/2-b,H-10,b*2,18,8,BLUE)}big('#8cc4f5');
-  const k=S.k;powDraw();for(let i=0;i<S.tr.length;i+=2){x.globalAlpha=i/S.tr.length*.3;disc(S.tr[i],S.tr[i+1],4+i/S.tr.length*11,COL[S.lt])}x.globalAlpha=1;disc(k.x+3,k.y+5,16,'#1c154633');disc(k.x,k.y,16,INK);disc(k.x,k.y,9,SUN);
+  {const a=this.gw(1),b=this.gw(0);box(W/2-a,-8,a*2,18,8,RED);box(W/2-b,H-10,b*2,18,8,YEL)}big('#efb586');
+  const k=S.k;powDraw();for(let i=0;i<S.tr.length;i+=2){x.globalAlpha=i/S.tr.length*.3;disc(S.tr[i],S.tr[i+1],4+i/S.tr.length*11,COL[S.lt])}x.globalAlpha=1;disc(k.x+3,k.y+5,16,'#3b0d0a33');disc(k.x,k.y,16,INK);disc(k.x,k.y,9,SUN);
   S.m.forEach((m,p)=>face(m.x,m.y,this.R(p),p,Math.atan2(k.y-m.y,k.x-m.x)))},
- art:f=>`<rect width="160" height="96" fill="#dff0ff"/><path d="M80 0V96" stroke="#8cc4f5" stroke-width="5"/><circle cx="80" cy="48" r="26" fill="none" stroke="#8cc4f5" stroke-width="5"/>${f(34,54,20,0)}${f(130,40,20,1)}<circle cx="82" cy="46" r="12" fill="${INK}"/><circle cx="82" cy="46" r="6" fill="${SUN}"/>`},
+ art:f=>`<rect width="160" height="96" fill="#fff1d9"/><path d="M80 0V96" stroke="#efb586" stroke-width="5"/><circle cx="80" cy="48" r="26" fill="none" stroke="#efb586" stroke-width="5"/>${f(34,54,20,0)}${f(130,40,20,1)}<circle cx="82" cy="46" r="12" fill="${INK}"/><circle cx="82" cy="46" r="6" fill="${SUN}"/>`},
 
-{id:'rally',c:'Sport',name:'Paddle rally',goal:5,bg:SUN,how:'Slide your paddle. Hit with the edge for a sharper angle. Send the ball through bubbles for power-ups.',keys:'left and right arrows, or A and D',
+{id:'rally',c:'Sport',name:'Paddle rally',goal:5,bg:'#4a2415',how:'Slide your paddle. Hit with the edge for a sharper angle. Send the ball through bubbles for power-ups.',keys:'left and right arrows, or A and D',
  init(){const d=lastScorer?1:-1;pows();S.lt=lastScorer;S.n=0;S.pd=[W/2,W/2];S.bs=[{x:W/2,y:H/2,vx:rnd(-90,90),vy:d*260}];S.aim=[W/2,W/2];S.sq=[0,0];S.off=[];S.tr=[]},
  drag(p,X){S.aim[p]=X},hw:p=>has(p,'long')?68:42,
  step(dt){const Y=p=>p?74:H-74;
@@ -338,15 +339,15 @@ const games=[
      if(v>550)jolt(3);if(S.n%10===0){say(S.n+' hits!',W/2,H/2,p,SUN,34);sfx('item')}}}
    if(b.y<-14)point(0);if(b.y>H+14)point(1)}
   while(S.tr.length>S.bs.length*36)S.tr.splice(0,2)},
- draw(){box(0,H/2-3,W,6,0,'#e8a900');big('#e8a900');powDraw();
+ draw(){box(0,H/2-3,W,6,0,'#6e3d27');big('#6e3d27');powDraw();
   for(let i=0;i<S.tr.length;i+=2){x.globalAlpha=i/S.tr.length*.3;disc(S.tr[i],S.tr[i+1],3+i/S.tr.length*7,COL[S.lt])}x.globalAlpha=1;
   for(const p of[0,1]){const y=(p?74:H-74)+(p?-1:1)*S.sq[p]*6,X=S.pd[p],w=this.hw(p),b=S.bs[0];
-   box(X-w+3,y-5,w*2,22,11,'#1c154633');box(X-w,y-11,w*2,22,11,COL[p]);
+   box(X-w+3,y-5,w*2,22,11,'#3b0d0a33');box(X-w,y-11,w*2,22,11,COL[p]);
    const l=Math.atan2(b.y-y,b.x-X);for(const s of[-1,1]){disc(X+s*13,y,7,'#fff');disc(X+s*13+Math.cos(l)*3,y+Math.sin(l)*3,3.5,INK)}}
-  for(const b of S.bs){disc(b.x+3,b.y+5,11,'#1c154633');disc(b.x,b.y,11,INK);disc(b.x-3,b.y-3,3.5,'#fff')}},
- art:()=>`<rect width="160" height="96" fill="${SUN}"/><path d="M80 0V96" stroke="#e8a900" stroke-width="5"/><rect x="14" y="26" width="14" height="50" rx="7" fill="${BLUE}"/><rect x="132" y="14" width="14" height="50" rx="7" fill="${RED}"/><path d="M36 58L98 36" stroke="#fff8e3" stroke-width="8" stroke-dasharray="1 14" stroke-linecap="round"/><circle cx="106" cy="33" r="11" fill="${INK}"/><circle cx="103" cy="30" r="3.5" fill="#fff"/>`},
+  for(const b of S.bs){disc(b.x+3,b.y+5,11,'#3b0d0a33');disc(b.x,b.y,11,PAPER);disc(b.x-3,b.y-3,3.5,'#fff')}},
+ art:()=>`<rect width="160" height="96" fill="#4a2415"/><path d="M80 0V96" stroke="#6e3d27" stroke-width="5"/><rect x="14" y="26" width="14" height="50" rx="7" fill="${YEL}"/><rect x="132" y="14" width="14" height="50" rx="7" fill="${RED}"/><path d="M36 58L98 36" stroke="#fff8e3" stroke-width="8" stroke-dasharray="1 14" stroke-linecap="round"/><circle cx="106" cy="33" r="11" fill="#fff8e3"/><circle cx="103" cy="30" r="3.5" fill="#fff"/>`},
 
-{id:'sumo',c:'Action',name:'Sumo push',goal:3,bg:'#e8894a',how:'You spin on the spot. Hold to charge the way you face. A charge lasts under a second, so time it. Grab the bubble to become a heavyweight.',keys:'up arrow or W',
+{id:'sumo',c:'Action',name:'Sumo push',goal:3,bg:'#b5322a',how:'You spin on the spot. Hold to charge the way you face. A charge lasts under a second, so time it. Grab the bubble to become a heavyweight.',keys:'up arrow or W',
  init(){pows();S.R=158;S.t=0;S.f=[{x:W/2,y:H/2+75,a:-Math.PI/2,s:1},{x:W/2,y:H/2-75,a:Math.PI/2,s:1}].map(f=>({...f,a:f.a+rnd(-.9,.9),s:Math.random()<.5?1:-1,vx:0,vy:0,h:0,c:0}));S.bh=[0,0];S.bt=[0,0]},
  step(dt){S.t+=dt;if(S.t>7)S.R=Math.max(24,S.R-8*dt);const cx=W/2,cy=H/2,rr=p=>has(p,'heavy')?34:25;powStep(dt,['heavy'],o=>{const i=S.f.findIndex((f,p)=>hyp(f.x-o.x,f.y-o.y)<rr(p)+16);return i},50);
   S.f.forEach((f,p)=>{let h=held[p]>0||key(p,'u');
@@ -366,11 +367,11 @@ const games=[
    const v=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(v<0){const j=-v*2.1/(1/ma+1/mb);a.vx-=j/ma*nx;a.vy-=j/ma*ny;b.vx+=j/mb*nx;b.vy+=j/mb*ny;
     if(v<-40){sfx('bump',-v);burst(a.x+nx*25,a.y+ny*25,v<-150?16:6,['#fff',SUN],-v*.9,.35);if(v<-170){jolt(7);freeze=.05;buzz(20)}}}}
   const o=S.f.map(f=>hyp(f.x-cx,f.y-cy)-S.R);if(o[0]>0||o[1]>0)point(o[0]>o[1]?1:0)},
- draw(){big('#cf7030',1);const cx=W/2,cy=H/2;disc(cx+5,cy+9,S.R+13,'#1c154633');disc(cx,cy,S.R+12,'#a8531f');disc(cx,cy,S.R,'#ffe0ae');
+ draw(){big('#d4574e',1);const cx=W/2,cy=H/2;disc(cx+5,cy+9,S.R+13,'#3b0d0a33');disc(cx,cy,S.R+12,'#6e1712');disc(cx,cy,S.R,'#ffe0ae');
   x.strokeStyle='#f0bd78';x.lineWidth=6;x.beginPath();x.arc(cx,cy,S.R*.45,0,TAU);x.stroke();
   S.f.forEach((f,p)=>{x.save();x.translate(f.x,f.y);x.rotate(f.a);x.fillStyle=f.h?INK:COL[p];x.beginPath();const e=has(p,'heavy')?9:0;x.moveTo(48+e,0);x.lineTo(33+e,-11);x.lineTo(33+e,11);x.fill();x.restore();
    face(f.x,f.y,has(p,'heavy')?34:25,p,f.a)});powDraw()},
- art:f=>`<rect width="160" height="96" fill="#e8894a"/><ellipse cx="80" cy="56" rx="70" ry="46" fill="#a8531f"/><ellipse cx="80" cy="52" rx="62" ry="39" fill="#ffe0ae"/>${f(59,46,23,0)}${f(105,46,23,1)}`},
+ art:f=>`<rect width="160" height="96" fill="#b5322a"/><ellipse cx="80" cy="56" rx="70" ry="46" fill="#6e1712"/><ellipse cx="80" cy="52" rx="62" ry="39" fill="#ffe0ae"/>${f(59,46,23,0)}${f(105,46,23,1)}`},
 
 {id:'trails',c:'Action',name:'Light trails',goal:3,bg:INK,how:'You never stop. Hold the left or right of your pad to steer. Don’t touch any line. Bubbles wipe the board or turn you into a ghost.',keys:'left and right arrows, or A and D',
  init(){pows();const A=this.area();S.s=[{x:rnd(110,250),y:A.b-60,a:-Math.PI/2},{x:rnd(110,250),y:A.t+60,a:Math.PI/2}].map(s=>({...s,pts:[],d:0,g:0,tr:0}));S.bt=[0,0];S.dead=[]},
@@ -387,12 +388,12 @@ const games=[
    if(s.d>=3){s.d=0;s.g=(s.g+1)%62;s.pts.push(s.g>54?null:{x:s.x,y:s.y})}});
   const d=[0,1].map(p=>this.hit(S.s[p].x,S.s[p].y,p,6));
   if(d[0]||d[1]){sfx('crash');d.forEach((k,p)=>k&&burst(S.s[p].x,S.s[p].y,34,[COL[p],'#fff',SUN],300,.8));point(d[0]&&d[1]?-1:d[0]?1:0)}},
- draw(){const A=this.area();box(A.l,A.t,A.r-A.l,A.b-A.t,14,'#2b2263');big('#3c3180');
+ draw(){const A=this.area();box(A.l,A.t,A.r-A.l,A.b-A.t,14,'#5a1d15');big('#742d22');
   for(const p of[0,1]){const y=p?8:H-78;for(const i of[0,1]){const on=[...ptr.values()].some(o=>o.p===p&&(o.x>W/2)==!!i);
-    box(i?W/2+4:8,y,W/2-12,70,16,on?'#fff':COL[p]);const c=i?W*.75:W*.25,d=i?1:-1;x.strokeStyle=on?COL[p]:'#fff';x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(c-d*6,y+20);x.lineTo(c+d*9,y+35);x.lineTo(c-d*6,y+50);x.stroke()}}
-  S.s.forEach((s,p)=>{x.strokeStyle=p?'#ff6a57':'#5b8cff';x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();let up=1;for(const o of s.pts){if(!o){up=1;continue}up?x.moveTo(o.x,o.y):x.lineTo(o.x,o.y);up=0}x.stroke();
+    box(i?W/2+4:8,y,W/2-12,70,16,on?'#fff':COL[p]);const c=i?W*.75:W*.25,d=i?1:-1;x.strokeStyle=on?INK:ON[p];x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(c-d*6,y+20);x.lineTo(c+d*9,y+35);x.lineTo(c-d*6,y+50);x.stroke()}}
+  S.s.forEach((s,p)=>{x.strokeStyle=p?'#ff6a57':'#ffd12e';x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();let up=1;for(const o of s.pts){if(!o){up=1;continue}up?x.moveTo(o.x,o.y):x.lineTo(o.x,o.y);up=0}x.stroke();
    x.globalAlpha=has(p,'ghost')?.5:1;face(s.x,s.y,10,p,s.a);x.globalAlpha=1});powDraw()},
- art:f=>`<rect width="160" height="96" fill="#2b2263"/><path d="M-5 74C30 74 30 28 60 28S84 60 72 72" fill="none" stroke="#5b8cff" stroke-width="9" stroke-linecap="round"/><path d="M165 26C130 26 134 78 104 78S96 40 108 30" fill="none" stroke="#ff6a57" stroke-width="9" stroke-linecap="round"/>${f(70,72,13,0)}${f(109,28,13,1)}`},
+ art:f=>`<rect width="160" height="96" fill="#5a1d15"/><path d="M-5 74C30 74 30 28 60 28S84 60 72 72" fill="none" stroke="#ffd12e" stroke-width="9" stroke-linecap="round"/><path d="M165 26C130 26 134 78 104 78S96 40 108 30" fill="none" stroke="#ff6a57" stroke-width="9" stroke-linecap="round"/>${f(70,72,13,0)}${f(109,28,13,1)}`},
 
 {id:'snap',c:'Quick',name:'Star snap',goal:5,bg:INK,how:'Shapes flip in the middle. Tap your side only when the star shows. Tap a fake and you lose the point. A star on pink scores double.',keys:'up arrow or W',
  init(){S.sh=-1;S.n=0;S.dbl=Math.random()<.22;S.foul=null;S.t=rnd(.6,1.1);S.left=1+Math.floor(rnd(0,5));S.w=null;S.bt=[9,9]},
@@ -402,16 +403,16 @@ const games=[
    else{let n;do n=1+Math.floor(rnd(0,4));while(n===S.sh);S.sh=n;S.t=rnd(.5,1);
     for(const p of[0,1])S.bt[p]=bots[p]>=0&&Math.random()<[.09,.05,.025,.01][bots[p]]?.35:9}sfx(S.sh?'flip':'star');S.pop=1}
   for(const p of[0,1])if(bots[p]>=0&&(S.bt[p]-=dt)<=0&&phase==='play'){this.press(p)}},
- draw(){box(0,0,W,H/2,0,RED);box(0,H/2,W,H/2,0,BLUE);big('#ffffff38');disc(W/2+4,H/2+8,84,'#1c154644');disc(W/2,H/2,84,S.sh===0&&S.dbl?'#ffd0ea':PAPER);
-  x.save();x.translate(W/2,H/2);const s=S.sh,z=1-(S.pop||0)*.45;x.scale(z,z);x.rotate((S.pop||0)*.5);x.fillStyle=['#ffb400','#ff7a1a','#19a7a0','#e0499a','#7a5cff'][s]||'#0000';x.beginPath();
+ draw(){box(0,0,W,H/2,0,RED);box(0,H/2,W,H/2,0,YEL);big('#3b0d0a30');disc(W/2+4,H/2+8,84,'#3b0d0a44');disc(W/2,H/2,84,S.sh===0&&S.dbl?'#ffd0ea':PAPER);
+  x.save();x.translate(W/2,H/2);const s=S.sh,z=1-(S.pop||0)*.45;x.scale(z,z);x.rotate((S.pop||0)*.5);x.fillStyle=['#ffb400','#8a4b20','#19a7a0','#e0499a','#3f7d2c'][s]||'#0000';x.beginPath();
   if(s===0||s===1){const n=s?6:5;for(let i=0;i<n*2;i++){const r=i%2?(s?44:25):56,a=i*Math.PI/n-Math.PI/2;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}}
   if(s===2)x.rect(-40,-40,80,80);if(s===3)x.arc(0,0,46,0,TAU);if(s===4){x.moveTo(0,-52);x.lineTo(50,38);x.lineTo(-50,38)}
   x.fill();x.restore();
-  if(phase==='point'&&S.foul!=null)txt('Too soon!',W/2,S.foul?H*.12:H*.88,30,'#fff',S.foul);
-  else if(phase==='point'&&S.w!=null)txt(S.rt.toFixed(2)+' s',W/2,S.w?H*.12:H*.88,30,'#fff',S.w)},
- art:()=>`<rect width="160" height="96" fill="${BLUE}"/><path d="M80 0H160V96H80z" fill="${RED}"/><circle cx="80" cy="48" r="38" fill="${PAPER}"/><path d="M80 20l8 18 20 2-15 14 4 20-17-10-17 10 4-20-15-14 20-2z" fill="#ffb400"/>`},
+  if(phase==='point'&&S.foul!=null)txt('Too soon!',W/2,S.foul?H*.12:H*.88,30,ON[S.foul],S.foul);
+  else if(phase==='point'&&S.w!=null)txt(S.rt.toFixed(2)+' s',W/2,S.w?H*.12:H*.88,30,ON[S.w],S.w)},
+ art:()=>`<rect width="160" height="96" fill="${YEL}"/><path d="M80 0H160V96H80z" fill="${RED}"/><circle cx="80" cy="48" r="38" fill="${PAPER}"/><path d="M80 20l8 18 20 2-15 14 4 20-17-10-17 10 4-20-15-14 20-2z" fill="#ffb400"/>`},
 
-{id:'fade',c:'Brain',name:'Fade three',goal:3,bg:'#ffc9d3',how:'Three in a row, but you only keep three pieces. Your fourth removes your oldest, shown faded. Six seconds a turn.',keys:'mouse',
+{id:'fade',c:'Brain',name:'Fade three',goal:3,bg:'#3f1c10',how:'Three in a row, but you only keep three pieces. Your fourth removes your oldest, shown faded. Six seconds a turn.',keys:'mouse',
  L:[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],
  init(){S.q=[[],[]];S.ck=6;S.turn=starter;starter=1-starter;S.n=0;S.bt=.6;S.line=null},
  win(q){return this.L.find(l=>l.every(c=>q.includes(c)))},
@@ -427,12 +428,12 @@ const games=[
  tap(X,Y){if(phase!=='play'||bots[S.turn]>=0)return;const g=this.geo(),c=Math.floor((X-g.x)/g.s),r=Math.floor((Y-g.y)/g.s);if(c>=0&&c<3&&r>=0&&r<3)this.place(r*3+c)},
  step(dt){S.pop=Math.max(0,(S.pop||0)-dt*5);const L=bots[S.turn];if(L>=0&&(S.bt-=dt)<=0)this.place(this.pick(S.turn,L));
   if(bots[S.turn]<0){const o=Math.ceil(S.ck);S.ck-=dt;if(S.ck<3&&Math.ceil(S.ck)!==o)sfx('tick');if(S.ck<=0){const q=this.free(S.q[0],S.q[1]);this.place(q[Math.random()*q.length|0])}}},
- draw(){const g=this.geo();big('#f59aac',1);
+ draw(){const g=this.geo();big('#6b3a26',1);
   for(let i=0;i<9;i++){const w=S.line&&S.line.includes(i);box(g.x+i%3*g.s+4,g.y+(i/3|0)*g.s+4,g.s-8,g.s-8,20,w?SUN:PAPER)}
   S.q.forEach((q,p)=>q.forEach((c,i)=>{x.globalAlpha=phase==='play'&&S.turn===p&&q.length>2&&!i?.32:1;const X=g.x+(c%3+.5)*g.s,Y=g.y+((c/3|0)+.5)*g.s;face(X,Y,34*(i===q.length-1&&S.turn!==p?1+S.pop*.15:1),p,p?Math.PI/2:-Math.PI/2);x.globalAlpha=1}));
   if(phase==='play')txt(bots[S.turn]>=0?'Thinking':'Your turn',W/2,S.turn?g.y-30:g.y+344,24,COL[S.turn],S.turn&&bots[1]<0);
-  if(phase==='play'&&bots[S.turn]<0){const y=S.turn?g.y-10:g.y+316,w=304*S.ck/6;box(28,y-4,304,8,4,'#f59aac');box(28,y-4,Math.max(8,w),8,4,COL[S.turn])}},
- art:f=>`<rect width="160" height="96" fill="#ffc9d3"/>${[0,1,2,3,4,5].map(i=>`<rect x="${29+i%3*35}" y="${14+(i/3|0)*35}" width="32" height="32" rx="8" fill="${PAPER}"/>`).join('')}${f(45,30,12,0)}${f(80,30,12,1)}${f(80,65,12,0)}<g opacity=".35">${f(115,65,12,1)}</g>`}
+  if(phase==='play'&&bots[S.turn]<0){const y=S.turn?g.y-10:g.y+316,w=304*S.ck/6;box(28,y-4,304,8,4,'#6b3a26');box(28,y-4,Math.max(8,w),8,4,COL[S.turn])}},
+ art:f=>`<rect width="160" height="96" fill="#3f1c10"/>${[0,1,2,3,4,5].map(i=>`<rect x="${29+i%3*35}" y="${14+(i/3|0)*35}" width="32" height="32" rx="8" fill="${PAPER}"/>`).join('')}${f(45,30,12,0)}${f(80,30,12,1)}${f(80,65,12,0)}<g opacity=".35">${f(115,65,12,1)}</g>`}
 ];
 </script>
 <script src="more.js"></script>
@@ -444,8 +445,8 @@ function big(c,edge){const o=edge?Math.min(52,(H/2-156)/2-14):H*.27;const e=Math
 function draw(){
   x.setTransform(K,0,0,K,0,0);x.fillStyle=G.bg;x.fillRect(0,0,W,H);x.save();x.beginPath();x.rect(0,0,W,H);x.clip();if(shake)x.translate(rnd(-1,1)*shake,rnd(-1,1)*shake);G.draw();
   if(phase==='count'){disc(W/2,H/2,46,INK);const n=Math.ceil(tm/.55);const u=1-(tm%.55)/.55;txt(n,W/2,H/2+2,54+Math.max(0,30-u*110),SUN)}
-  if(phase==='point'){const y=G.id==='snap'?null:H/2;if(y!=null){box(20,y-34,W-40,68,20,S.msg?INK:COL[lastScorer]);txt(S.msg||NAME[lastScorer]+' scores',W/2,y+1,32,'#fff',!S.msg&&lastScorer&&bots[1]<0)}}
-  if(phase==='over'){const w=score[0]>score[1]?0:1;box(14,H/2-44,W-28,88,24,COL[w]);txt(NAME[w]+' wins!',W/2,H/2+2,46,'#fff',w&&bots[1]<0)}
+  if(phase==='point'){const y=G.id==='snap'?null:H/2;if(y!=null){box(20,y-34,W-40,68,20,S.msg?INK:COL[lastScorer]);txt(S.msg||NAME[lastScorer]+' scores',W/2,y+1,32,S.msg?'#fff':ON[lastScorer],!S.msg&&lastScorer&&bots[1]<0)}}
+  if(phase==='over'){const w=score[0]>score[1]?0:1;box(14,H/2-44,W-28,88,24,COL[w]);txt(NAME[w]+' wins!',W/2,H/2+2,46,ON[w],w&&bots[1]<0)}
   fxDraw();x.restore();
 }
 const ST=1/120;let last=0,acc=0,pc=0,mp=false,run=false;
@@ -519,7 +520,7 @@ $('mode').onclick=e=>{const v=e.target.dataset.v;if(v){P.mode=v;save();paint()}}
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(v){P.lvl=+v;save();paint()}};
 $('tally').onclick=()=>{P[P.mode]=[0,0];save();paint()};
 $('cup').onclick=newCup;
-const sf=(X,Y,r,p)=>`<g transform="translate(${X} ${Y}) scale(${r/20})"><ellipse cx="2" cy="5" rx="20" ry="19" fill="#1c154633"/><circle r="20" fill="${p?'#c22a1b':'#1541c4'}"/><circle cx="-1.5" cy="-2" r="18" fill="${COL[p]}"/><circle cx="-7" cy="-3" r="5.5" fill="#fff"/><circle cx="7" cy="-3" r="5.5" fill="#fff"/><circle cx="${p?-9:-5}" cy="-3" r="2.8" fill="${INK}"/><circle cx="${p?5:9}" cy="-3" r="2.8" fill="${INK}"/><path d="M-12-12L-3-8M12-12L3-8M-5 9Q0 6 5 9" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>`;
+const sf=(X,Y,r,p)=>`<g transform="translate(${X} ${Y}) scale(${r/20})"><ellipse cx="2" cy="5" rx="20" ry="19" fill="#3b0d0a33"/><circle r="20" fill="${p?'#9c1310':'#c98500'}"/><circle cx="-1.5" cy="-2" r="18" fill="${COL[p]}"/><circle cx="-7" cy="-3" r="5.5" fill="#fff"/><circle cx="7" cy="-3" r="5.5" fill="#fff"/><circle cx="${p?-9:-5}" cy="-3" r="2.8" fill="${INK}"/><circle cx="${p?5:9}" cy="-3" r="2.8" fill="${INK}"/><path d="M-12-12L-3-8M12-12L3-8M-5 9Q0 6 5 9" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>`;
 let cat='All';
 const ORD='hockey tanks chain flick bomb slot sumo snack flip paint pins bend ice drop blast bonk sling rally trails dice snap curl heist rope odd flap boxes count blitz fade'.split(' ');for(const g of games)if(!ORD.includes(g.id))ORD.push(g.id);
 const ART=games.map(g=>g.art(sf));
@@ -546,7 +547,7 @@ $('daily').onclick=()=>{cup=null;start(today().g)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.aud;if(a){P[a]=!P[a];save();vol();paint()}sfx('tap')});
 /* poster thumbs */
 const thumb=(p,d)=>`<path d="M-46 48a46 46 0 0 1 92 0c0 40 8 70 20 100l40 190h-240l50-200c22-22 38-50 38-90z" fill="${d}"/><path d="M-46 48a46 46 0 0 1 80-30c-6 60-6 120 10 320h-182l54-200c22-22 38-50 38-90z" fill="${COL[p]}"/><path d="M-27 34a27 27 0 0 1 54 0v4q-27 12-54 0z" fill="#fff8e3"/><g transform="translate(0 78)"><circle cx="-17" r="14" fill="#fff"/><circle cx="17" r="14" fill="#fff"/><circle cx="-11" cy="1" r="7" fill="${INK}"/><circle cx="23" cy="1" r="7" fill="${INK}"/><path d="M-34-20L-7-10M34-20L7-10M-12 28Q2 20 16 28" stroke="${INK}" stroke-width="6" stroke-linecap="round" fill="none"/></g>`;
-$('tb').innerHTML=thumb(0,'#1541c4');$('tr').innerHTML=thumb(1,'#c22a1b');
+$('tb').innerHTML=thumb(0,'#c98500');$('tr').innerHTML=thumb(1,'#9c1310');
 ro.observe($('stage'));paint();
 </script>
 </body></html>
