@@ -183,7 +183,7 @@ games.push(
  down(p,X,Y){const[a,b]=loc(p,X,Y),h=H/2;if(b>h-122&&b<h-38)this.ans(p,cl(Math.floor((a-12)/112),0,2))},
  step(dt){S.t+=dt;for(const p of[0,1])if(bots[p]>=0&&(S.bt[p]-=dt)<=0&&phase==='play'){const g=S.o.indexOf(S.a);this.ans(p,Math.random()<[.75,.88,.95,.98][bots[p]]?g:(g+1)%3)}},
  draw(){box(0,H/2-3,W,6,0,'#0a5a66');disc(W/2+3,H/2+6,64,'#3b0d0a44');disc(W/2,H/2,64,PAPER);if(S.st.length)for(const s of S.st)star(W/2+s[0],H/2+s[1],11);else{face(W/2-24,H/2,20,0,0,0);face(W/2+24,H/2,20,1,Math.PI,0)}
-  for(const p of[0,1])side(p,h=>{const c=(64+h-122)/2+2;txt(S.q,W/2,c,Math.min(38,h-196),'#fff');S.o.forEach((o,i)=>{const X=12+i*112,ch=S.ch[p]===i,ok=phase!=='play'&&o===S.a;box(X+4,h-111,104,66,18,'#3b0d0a55');box(X+4,h-116,104,66,18,ok?SUN:ch?'#8b8399':COL[p]);txt(o,X+56,h-82,32,ok?INK:ch?'#fff':ON[p])});for(let i=0;i<5;i++)disc(W/2-40+i*20,h-22,6,i<score[p]?SUN:'#0a5a66')})},
+  for(const p of[0,1])side(p,h=>{const c=(64+h-122)/2+2;txt(S.q,W/2,c,Math.min(38,h-196),'#fff');S.o.forEach((o,i)=>{const X=12+i*112,ch=S.ch[p]===i,ok=phase!=='play'&&o===S.a;box(X+4,h-111,104,66,18,'#3b0d0a55');box(X+4,h-116,104,66,18,ok?SUN:ch?'#8b8399':COL[p]);txt(o,X+56,h-82,32,ok?INK:ch?'#fff':ON[p])});for(let i=0;i<goalOf(this);i++)disc(W/2-40+i*20,h-22,6,i<score[p]?SUN:'#0a5a66')})},
  art:()=>bgr('#0f7c8c')+`<text x="80" y="44" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="34" fill="#fff">7 x 8</text>`+['54','56','58'].map((t,i)=>`<rect x="${14+i*46}" y="56" width="40" height="28" rx="8" fill="${i===1?SUN:YEL}"/><text x="${34+i*46}" y="77" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="19" fill="${INK}">${t}</text>`).join('')},
 
 /* ===================== QUICK ===================== */
@@ -193,7 +193,7 @@ games.push(
  hit(p,i){if(phase!=='play'||S.l[p]>0)return;if(i===S.i)point(p);else{S.l[p]=1;sfx('foul')}},
  down(p,X,Y){const[a,b]=loc(p,X,Y),h=H/2;let m=60,k=-1;for(let i=0;i<12;i++){const[u,v]=this.xy(i,h),d=hyp(u-a,v-b);if(d<m){m=d;k=i}}if(k>=0)this.hit(p,k)},
  step(dt){for(const p of[0,1]){S.l[p]-=dt;if(bots[p]>=0&&(S.bt[p]-=dt)<=0)this.hit(p,S.i)}},
- draw(){box(0,H/2-4,W,8,0,'#d79a62');for(const p of[0,1])side(p,h=>{x.globalAlpha=S.l[p]>0?.4:1;for(let i=0;i<12;i++){const[u,v]=this.xy(i,h),o=i===S.i,k=o?S.k:-1;if(phase==='point'&&o)disc(u,v-4,36,SUN);face(u,v,h>300?22:18,k===1?1-S.p:S.p,k===2?Math.PI:0,k===3?Math.PI:0,k===0?S.h2:S.h)}x.globalAlpha=1;for(let i=0;i<5;i++)disc(W/2-40+i*20,h-14,6,i<score[p]?INK:'#d79a62')})},
+ draw(){box(0,H/2-4,W,8,0,'#d79a62');for(const p of[0,1])side(p,h=>{x.globalAlpha=S.l[p]>0?.4:1;for(let i=0;i<12;i++){const[u,v]=this.xy(i,h),o=i===S.i,k=o?S.k:-1;if(phase==='point'&&o)disc(u,v-4,36,SUN);face(u,v,h>300?22:18,k===1?1-S.p:S.p,k===2?Math.PI:0,k===3?Math.PI:0,k===0?S.h2:S.h)}x.globalAlpha=1;for(let i=0;i<goalOf(this);i++)disc(W/2-40+i*20,h-14,6,i<score[p]?INK:'#d79a62')})},
  art:f=>bgr('#ffe8c4')+f(34,36,14,0)+f(80,36,14,0)+f(126,36,14,0)+f(34,74,14,0)+`<circle cx="80" cy="72" r="22" fill="${SUN}"/>`+f(80,74,14,1)+f(126,74,14,0)+[[34,36],[80,36],[126,36],[34,74],[126,74]].map(q=>`<path d="M${q[0]-7} ${q[1]-11}l7-14 7 14z" fill="${TEAL}"/>`).join('')},
 
 {id:'bonk',c:'Quick',name:'Bonk',goal:2,aim:'First to 12 bonks wins the round. Two rounds win.',bg:'#7a4a2b',how:'Bonk your rival’s face when it pops up. Leave your own colour alone. Gold pops up for both: fastest hand gets three.',keys:'mouse',
@@ -333,7 +333,7 @@ games.push(
  at(s){const N=S.T.length;return S.T[((Math.floor(s/4)%N)+N)%N]},
  step(dt){S.k.forEach((k,p)=>{if(k.o>0){k.o-=dt;return}const L=bots[p],t=this.at(k.s),behind=S.k[1-p].s-k.s>25;let h=hold(p);
    if(L>=0){const f=[.72,.84,.92,.97][L]*S.bf[p];h=true;for(let d=0;d<130;d+=8){const q=this.lim(this.at(k.s+d).c)*f;if(k.v*k.v>q*q+2*330*d){h=false;break}}if(Math.random()<dt*.4)S.bf[p]=rnd(.95,L<3?1.09-L*.01:1.045)}
-   k.v=h?Math.min(behind?455:405,k.v+250*(behind?1.15:1)*dt):Math.max(60,k.v-330*dt);k.s+=k.v*dt;const m=this.lim(t.c);k.sk=k.v>m*.88;if(k.sk&&Math.random()<dt*40)burst(t.x,t.y,1,['#fff','#cfd6e6'],50,.4);
+   k.h=h;k.v=h?Math.min(behind?455:405,k.v+250*(behind?1.15:1)*dt):Math.max(60,k.v-330*dt);k.s+=k.v*dt;const m=this.lim(t.c);k.sk=k.v>m*.88;if(k.sk&&Math.random()<dt*40)burst(t.x,t.y,1,['#fff','#cfd6e6'],50,.4);
    if(k.v>m*1.03){k.o=1.15;k.v=0;k.fx=t.a;sfx('skid');sfx('crash');burst(t.x,t.y,20,[COL[p],'#fff',SUN],260,.7);jolt(6)}
    const l=k.s/S.L|0;if(l!==(k.l||0)){k.l=l;if(l===2){say('Last lap!',W/2,p?H*.36:H*.64,p,SUN,30);sfx('match')}else if(l<3)sfx('pop');if(l>=3)point(p)}})},
  draw(){if(S.H!==H)this.track();const T=S.T,l=(o,w,c,d)=>{x.strokeStyle=c;x.lineWidth=w;x.lineJoin='round';if(d)x.setLineDash(d);x.beginPath();T.forEach((q,i)=>x[i?'lineTo':'moveTo'](q.x-Math.sin(q.a)*o,q.y+Math.cos(q.a)*o));x.closePath();x.stroke();x.setLineDash([])};
