@@ -2,12 +2,12 @@
    The demo keeps its own state and is swapped in and out each frame, so a paused match is never touched. */
 const TIP={
 hockey:'Drag your striker. Knock the puck into the far goal.',rally:'Slide your paddle. Don’t let the ball past.',sumo:'Hold to charge the way you face. Shove them out.',
-trails:'Hold left or right to steer. Don’t touch a line.',snap:'Tap only when the star shows.',fade:'Get three in a row. You only keep three pieces.',
+trails:'Drag the way you want to go. Don’t touch a line.',snap:'Tap only when the star shows.',fade:'Get three in a row. You only keep three pieces.',
 drop:'Tap a column. Line up four before the floor opens.',flip:'Trap rival pieces to flip them. Most squares wins.',chain:'Tap your tiles. Full ones burst and take over.',
 boxes:'Tap a line. Close a box to claim it.',heist:'Tap two cards to find matching hats.',dice:'Roll to grow the pot. Bank it before a bomb.',
 blitz:'Tap the right answer first.',odd:'Tap the one that’s different.',bonk:'Bonk your rival’s face, never your own.',count:'Tap 1 to 12 in order. Be first.',
 rope:'Tap when the marker is in your zone.',pins:'Tap to throw. Don’t hit another pin.',flap:'Tap to flap through the gaps.',sling:'Pull back, let go. Clear your side first.',
-bend:'Swipe to shoot. Drag to save.',curl:'Pull back, let go. Stop near the middle.',flick:'Pull back a player to kick the ball in.',slot:'Hold to speed up. Let go for corners.',
+bend:'Swipe to shoot. Drag to save.',curl:'Pull back, let go. Stop near the middle.',flick:'Pull back a player to kick the ball in.',
 tanks:'Hold to drive. Let go to fire.',bomb:'Drag to run. Touch your rival to pass the bomb.',snack:'Drag to move. Grow, then eat your rival.',paint:'Drag to run. Paint more floor than them.',
 ice:'Drag to run. Keep moving or you fall in.',blast:'Drag to dodge. Your ship fires by itself.'};
 const cell=(i,n,s,ox,oy)=>[ox+(i%n+.5)*s,oy+((i/n|0)+.5)*s];
@@ -15,7 +15,7 @@ const own2=(p,a,b)=>p?[W-a,H/2-b]:[a,H/2+b];
 /* k: drag follows a thing, hold presses while true, now taps at once, wait moves to the spot and then taps */
 const HAND={
 hockey:{k:'drag',at:p=>[S.m[p].x,S.m[p].y+(p?-16:16)]},rally:{k:'drag',at:p=>[S.pd[p],p?92:H-92]},blast:{k:'drag',at:p=>[S.sx[p],p?70:H-70]},
-sumo:{k:'hold',on:p=>S.f[p].h},tanks:{k:'hold',on:p=>S.t[p].h},slot:{k:'hold',on:p=>S.k[p].h,y:.3},
+sumo:{k:'hold',on:p=>S.f[p].h},tanks:{k:'hold',on:p=>S.t[p].h},
 snap:{k:'now',fn:['press']},rope:{k:'now',fn:['press'],y:.27},pins:{k:'now',fn:['press']},flap:{k:'now',fn:['press']},
 blitz:{k:'now',fn:['ans'],at:(p,i)=>own2(p,68+i*112,H/2-80)},odd:{k:'now',fn:['hit'],at:(p,i)=>own2(p,...G.xy(i,H/2))},bonk:{k:'now',fn:['hit'],at:(p,i)=>own2(p,...G.xy(i,H/2))},
 count:{k:'now',fn:['hit'],at:(p,i)=>own2(p,52+i%4*85,10+((i/4|0)+.5)*(H/2-34)/3)},
@@ -23,7 +23,7 @@ fade:{k:'wait',fn:['place'],at:c=>{const g=G.geo();return cell(c,3,g.s,g.x,g.y)}
 flip:{k:'wait',fn:['go'],at:i=>cell(i,6,54,18,H/2-162),pre:7},chain:{k:'wait',fn:['go'],at:i=>cell(i,5,64,20,H/2-192),pre:22},
 boxes:{k:'wait',fn:['go'],at:i=>G.pos(i),pre:24},heist:{k:'wait',fn:['go'],at:i=>G.xy(i),pre:14},
 dice:{k:'wait',fn:['roll','bank'],at:(_,f)=>own2(S.turn,f==='roll'?96:264,H/2-72)},
-trails:{k:'pad'},bomb:{k:'stick'},snack:{k:'stick'},paint:{k:'stick'},ice:{k:'stick'},sling:{k:'pull'},curl:{k:'pull'},flick:{k:'pull'},bend:{k:'swipe'}
+trails:{k:'stick'},bomb:{k:'stick'},snack:{k:'stick'},paint:{k:'stick'},ice:{k:'stick'},sling:{k:'pull'},curl:{k:'pull'},flick:{k:'pull'},bend:{k:'swipe'}
 };
 let D=null;
 /* swap the demo's world in, run fn, swap the match back */
@@ -68,7 +68,6 @@ function demoStep(dt){
     if(h.k==='drag'){f.to=h.at(p);f.see=1;f.on=true;sp=60}
     else if(h.k==='hold'){f.to=rest(p);f.see=1;f.on=!!h.on(p)&&phase==='play'}
     else if(h.k==='now'&&!h.at){f.to=rest(p);f.see=1;f.on=f.tap>0}
-    else if(h.k==='pad'){const t=S.s[p].tr;f.on=!!t&&phase==='play';if(t)f.to=[(t>0)!==!!p?W*.75:W*.25,p?43:H-43];f.see=1;f.on?ptr.set(p,{p,x:f.to[0],y:f.to[1]}):ptr.delete(p)}
     else if(h.k==='stick'){const a=[W*.72,p?H*.16:H*.84],b=S.bj[p];f.to=[a[0]+b[0]*38,a[1]+b[1]*38];f.on=true;f.see=1;sp=30;ptr.set(p,{p,sx:a[0],sy:a[1],x:f.x,y:f.y})}
     else if(h.k==='pull'){const o=D.pl;if(o&&o.p===p){f.to=[o.x,o.y];f.see=.3;f.on=true;sp=70}else f.on=false}
     else if(h.k==='swipe'){if(p!==S.s){f.to=[S.kx,G.gy()];f.see=1;f.on=true;sp=60}else if(D.pend){const q=D.pend,u=1-q.t/q.T,s=p?1:-1,[e,m]=q.a;f.to=[S.b.x+150*(m*u+(e-m)*u*u),S.b.y+s*150*u];f.see=.25;f.on=true;sp=u<.1?200:60}else{f.on=false;f.to=[S.b.x,S.b.y];if(!S.f)f.see=.3}}

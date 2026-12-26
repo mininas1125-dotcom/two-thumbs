@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Two Thumbs duel games</title>
-<meta name="claude:search" content="Two Thumbs is a set of thirty quick two-player duels on one phone: air hockey, tanks, football, racing, bomb tag, dice, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a party mode where the loser does an instant forfeit, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
+<meta name="claude:search" content="Two Thumbs is a set of twenty-nine quick two-player duels on one phone: air hockey, tanks, football, bomb tag, dice, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a party mode where the loser does an instant forfeit, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
@@ -90,7 +90,7 @@ h1{font-size:clamp(36px,10vw,52px)}
 <button id="go">Play party</button>
 <div class="duo"><div class="seg" id="len"><button data-v="3">First to 3</button><button data-v="5">First to 5</button></div><div class="seg" id="quiet"><button data-v="0">Go loud</button><button data-v="1">Quiet</button></div></div>
 <h2>How it works</h2>
-<ol class="steps"><li><b>Duel</b>A quick game, picked at random from thirty.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
+<ol class="steps"><li><b>Duel</b>A quick game, picked at random from 29.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
 <h2>Your own forfeits</h2><p class="sub">Things people can do right now, in 20 seconds. They stay on this phone.</p>
 <form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul>
 </div></div></section>
@@ -407,26 +407,27 @@ const games=[
    face(f.x,f.y,has(p,'heavy')?34:25,p,f.a)});powDraw()},
  art:f=>`<rect width="160" height="96" fill="#b5322a"/><ellipse cx="80" cy="56" rx="70" ry="46" fill="#6e1712"/><ellipse cx="80" cy="52" rx="62" ry="39" fill="#ffe0ae"/>${f(59,46,23,0)}${f(105,46,23,1)}`},
 
-{id:'trails',c:'Action',name:'Light trails',goal:3,bg:INK,how:'You never stop. Hold the left or right of your pad to steer. Don’t touch any line. Bubbles wipe the board or turn you into a ghost.',keys:'left and right arrows, or A and D',
- init(){pows();const A=this.area();S.s=[{x:rnd(110,250),y:A.b-60,a:-Math.PI/2},{x:rnd(110,250),y:A.t+60,a:Math.PI/2}].map(s=>({...s,pts:[],d:0,g:0,tr:0}));S.bt=[0,0];S.dead=[]},
+{id:'trails',c:'Action',name:'Light trails',goal:3,bg:INK,how:'You never stop. Drag the way you want to go and your line follows. Don’t touch any line. Bubbles wipe the board or turn you into a ghost.',keys:'arrow keys or WASD',
+ init(){pows();const A=this.area();S.s=[{x:rnd(110,250),y:A.b-60,a:-Math.PI/2},{x:rnd(110,250),y:A.t+60,a:Math.PI/2}].map(s=>({...s,pts:[],d:0,g:0,tr:0}));S.bt=[0,0];S.bj=[[0,0],[0,0]];S.t=0},
  area:()=>({l:8,r:W-8,t:86,b:H-86}),
  hit(X,Y,p,skip){const A=this.area();if(X<A.l+4||X>A.r-4||Y<A.t+4||Y>A.b-4)return true;if(has(p,'ghost'))return false;
-  for(const q of[0,1]){const t=S.s[q].pts,n=t.length-(q===p?skip:0);for(let i=0;i<n;i++){const o=t[i];if(o&&(o.x-X)**2+(o.y-Y)**2<49)return true}}return false},
- turn(p){let t=key(p,'r')-key(p,'l');for(const o of ptr.values())if(o.p===p){const right=o.x>W/2;t+=(right!==!!p)?1:-1}return cl(t,-1,1)},
- step(dt){powStep(dt,['wipe','ghost'],o=>S.s.findIndex(s=>hyp(s.x-o.x,s.y-o.y)<26),120);S.s.forEach((s,p)=>{let t;const L=bots[p];
-   if(L>=0){if((S.bt[p]-=dt)<=0){S.bt[p]=[.16,.1,.06,.04][L];const far=[50,90,150,230][L];let best=-1;
-      for(const c of[0,-1,1]){let X=s.x,Y=s.y,a=s.a,i=0;for(;i<far;i+=5){if(c&&i<75)a+=c*5/36;X+=Math.cos(a)*5;Y+=Math.sin(a)*5;if(this.hit(X,Y,p,6))break}
-       const sc=i+(c?0:4)+(c===s.tr?3:0)+rnd(0,[14,8,2,1][L]);if(sc>best){best=sc;S.bd=S.bd||[];S.bd[p]=c}}s.tr=S.bd[p]}t=s.tr}
-   else t=this.turn(p);
-   const v=96;s.a+=t*v/36*dt;s.x+=Math.cos(s.a)*v*dt;s.y+=Math.sin(s.a)*v*dt;s.d+=v*dt;
-   if(s.d>=3){s.d=0;s.g=(s.g+1)%62;s.pts.push(s.g>54?null:{x:s.x,y:s.y})}});
+  for(const q of[0,1]){const t=S.s[q].pts,n=t.length-(q===p?skip:0);for(let i=0;i<n;i++){const o=t[i];if(o&&(o.x-X)**2+(o.y-Y)**2<32)return true}}return false},
+ /* turn towards wherever the stick points; let go and it runs straight */
+ turn(p,s){const[a,b]=joy(p);return hyp(a,b)<.3?0:cl(angd(Math.atan2(b,a)-s.a)*5,-1,1)},
+ step(dt){powStep(dt,['wipe','ghost'],o=>S.s.findIndex(s=>hyp(s.x-o.x,s.y-o.y)<26),120);S.t+=dt;S.s.forEach((s,p)=>{let t;const L=bots[p];
+   if(L>=0){if((S.bt[p]-=dt)<=0){S.bt[p]=[.26,.17,.1,.05][L];const far=[36,56,100,190][L];let best=-1;
+      for(const c of[0,-1,1]){let X=s.x,Y=s.y,a=s.a,i=0;for(;i<far;i+=5){if(c&&i<75)a+=c*5/28;X+=Math.cos(a)*5;Y+=Math.sin(a)*5;if(this.hit(X,Y,p,6))break}
+       const sc=i+(c?0:4)+(c===s.tr?3:0)+rnd(0,[34,24,11,2][L]);if(sc>best){best=sc;S.bd=S.bd||[];S.bd[p]=c}}s.tr=S.bd[p]}t=s.tr}
+   else t=this.turn(p,s);
+   if(L>=0)S.bj[p]=[Math.cos(s.a+t*1.1),Math.sin(s.a+t*1.1)];
+   const v=Math.min(98,72+S.t*1.3);s.a+=t*v/28*dt;s.x+=Math.cos(s.a)*v*dt;s.y+=Math.sin(s.a)*v*dt;s.d+=v*dt;
+   if(s.d>=3){s.d=0;s.g=(s.g+1)%62;s.pts.push(s.g>49?null:{x:s.x,y:s.y})}});
   const d=[0,1].map(p=>this.hit(S.s[p].x,S.s[p].y,p,6));
   if(d[0]||d[1]){sfx('crash');d.forEach((k,p)=>k&&burst(S.s[p].x,S.s[p].y,34,[COL[p],'#fff',SUN],300,.8));point(d[0]&&d[1]?-1:d[0]?1:0)}},
  draw(){const A=this.area();box(A.l,A.t,A.r-A.l,A.b-A.t,14,'#5a1d15');big('#742d22');
-  for(const p of[0,1]){const y=p?8:H-78;for(const i of[0,1]){const on=[...ptr.values()].some(o=>o.p===p&&(o.x>W/2)==!!i);
-    box(i?W/2+4:8,y,W/2-12,70,16,on?'#fff':COL[p]);const c=i?W*.75:W*.25,d=i?1:-1;x.strokeStyle=on?INK:ON[p];x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(c-d*6,y+20);x.lineTo(c+d*9,y+35);x.lineTo(c-d*6,y+50);x.stroke()}}
+  for(const p of[0,1])side(p,h=>{box(8,h-78,W-16,70,16,COL[p]);const on=[...ptr.values()].some(o=>o.p===p);if(!on)txt('Drag to steer',W/2,h-42,26,ON[p])});
   S.s.forEach((s,p)=>{x.strokeStyle=p?'#ff6a57':'#ffd12e';x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();let up=1;for(const o of s.pts){if(!o){up=1;continue}up?x.moveTo(o.x,o.y):x.lineTo(o.x,o.y);up=0}x.stroke();
-   x.globalAlpha=has(p,'ghost')?.5:1;face(s.x,s.y,10,p,s.a);x.globalAlpha=1});powDraw()},
+   x.globalAlpha=has(p,'ghost')?.5:1;face(s.x,s.y,10,p,s.a);x.globalAlpha=1});powDraw();sticks()},
  art:f=>`<rect width="160" height="96" fill="#5a1d15"/><path d="M-5 74C30 74 30 28 60 28S84 60 72 72" fill="none" stroke="#ffd12e" stroke-width="9" stroke-linecap="round"/><path d="M165 26C130 26 134 78 104 78S96 40 108 30" fill="none" stroke="#ff6a57" stroke-width="9" stroke-linecap="round"/>${f(70,72,13,0)}${f(109,28,13,1)}`},
 
 {id:'snap',c:'Quick',name:'Star snap',goal:5,bg:INK,how:'Shapes flip in the middle. Tap your side only when the star shows. Tap a fake and you lose the point. A star on pink scores double.',keys:'up arrow or W',
@@ -563,7 +564,7 @@ $('tally').onclick=()=>{P[P.mode]=[0,0];save();paint()};
 $('cup').onclick=newCup;
 const sf=(X,Y,r,p)=>`<g transform="translate(${X} ${Y}) scale(${r/20})"><ellipse cx="2" cy="5" rx="20" ry="19" fill="#3b0d0a33"/><circle r="20" fill="${p?'#9c1310':'#c98500'}"/><circle cx="-1.5" cy="-2" r="18" fill="${COL[p]}"/><circle cx="-7" cy="-3" r="5.5" fill="#fff"/><circle cx="7" cy="-3" r="5.5" fill="#fff"/><circle cx="${p?-9:-5}" cy="-3" r="2.8" fill="${INK}"/><circle cx="${p?5:9}" cy="-3" r="2.8" fill="${INK}"/><path d="M-12-12L-3-8M12-12L3-8M-5 9Q0 6 5 9" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>`;
 let cat='All';
-const ORD='hockey tanks chain flick bomb slot sumo snack flip paint pins bend ice drop blast bonk sling rally trails dice snap curl heist rope odd flap boxes count blitz fade'.split(' ');for(const g of games)if(!ORD.includes(g.id))ORD.push(g.id);
+const ORD='hockey tanks chain flick bomb sumo snack flip paint pins bend ice drop blast bonk sling rally trails dice snap curl heist rope odd flap boxes count blitz fade'.split(' ');for(const g of games)if(!ORD.includes(g.id))ORD.push(g.id);
 const ART=games.map(g=>g.art(sf));
 function shelf(){
   $('grid').innerHTML=ORD.map(id=>games.findIndex(g=>g.id===id)).map(i=>[games[i],i]).map(([g,i])=>cat!=='All'&&g.c!==cat?'':`<button class="tile" data-i="${i}"><svg viewBox="0 0 160 96" aria-hidden="true">${ART[i]}</svg><span>${g.name}</span><em role="img" aria-label="${P.beat[g.id]||0} of 4 bot levels beaten">${[1,2,3,4].map(n=>`<i class="${(P.beat[g.id]||0)>=n?'on':''}"></i>`).join('')}</em></button>`).join('');
