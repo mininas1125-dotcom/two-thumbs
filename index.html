@@ -29,7 +29,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}.duo button{font-size:15px;padding:0}
 .steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));text-align:left}.steps li{background:var(--deep);border-radius:18px;padding:12px 16px}.steps b{display:block;font:400 22px/1.2 "Lilita One",sans-serif;color:var(--sun)}
 #pf{display:flex;gap:8px;margin-top:10px}#pi{flex:1;font:700 16px Nunito,sans-serif;border:0;border-radius:14px;padding:0 14px;height:48px;background:var(--paper);color:var(--ink);-webkit-user-select:text;user-select:text}.y{background:var(--sun);color:var(--ink);border-radius:14px;padding:0 18px;font-weight:900}
-#pl{list-style:none;margin:8px 0 0;padding:0;text-align:left}#pl li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--deep);overflow-wrap:anywhere}#pl button{text-decoration:underline}
+#t-party .ver{margin:28px 0 0;font-size:14px;opacity:.8}#pl{list-style:none;margin:8px 0 0;padding:0;text-align:left}#pl li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--deep);overflow-wrap:anywhere}#pl button{text-decoration:underline}
 .pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:14px}.pair .cup{margin:0}
 #nav{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}#nav button{color:#e3b9ae;font-size:14px;line-height:1.1;padding:6px 0;border-radius:14px;display:grid;justify-items:center;gap:2px}#nav svg{width:26px;height:26px}#nav [aria-current]{color:var(--sun)}
 .floor{background:var(--floor);color:var(--paper);flex:1;padding:18px 16px 32px}
@@ -92,7 +92,7 @@ h1{font-size:clamp(36px,10vw,52px)}
 <h2>How it works</h2>
 <ol class="steps"><li><b>Duel</b>A quick game, picked at random from 29.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
 <h2>Your own forfeits</h2><p class="sub">Things people can do right now, in 20 seconds. They stay on this phone.</p>
-<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul>
+<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver">Test version 8</p>
 </div></div></section>
 <section id="t-games" class="tab floor" hidden><div class="in">
 <h1>Games</h1>
@@ -407,27 +407,31 @@ const games=[
    face(f.x,f.y,has(p,'heavy')?34:25,p,f.a)});powDraw()},
  art:f=>`<rect width="160" height="96" fill="#b5322a"/><ellipse cx="80" cy="56" rx="70" ry="46" fill="#6e1712"/><ellipse cx="80" cy="52" rx="62" ry="39" fill="#ffe0ae"/>${f(59,46,23,0)}${f(105,46,23,1)}`},
 
-{id:'trails',c:'Action',name:'Light trails',goal:3,bg:INK,how:'You never stop. Drag the way you want to go and your line follows. Don’t touch any line. Bubbles wipe the board or turn you into a ghost.',keys:'arrow keys or WASD',
- init(){pows();const A=this.area();S.s=[{x:rnd(110,250),y:A.b-60,a:-Math.PI/2},{x:rnd(110,250),y:A.t+60,a:Math.PI/2}].map(s=>({...s,pts:[],d:0,g:0,tr:0}));S.bt=[0,0];S.bj=[[0,0],[0,0]];S.t=0},
+{id:'trails',c:'Action',name:'Light trails',goal:3,bg:INK,how:'Swipe to turn. Your own line and the walls are safe. Trap your rival: whoever hits the other line loses. Bubbles wipe the board or turn you into a ghost.',keys:'arrow keys or WASD',
+ init(){pows();const A=this.area();S.s=[{x:rnd(130,230),y:A.b-50,a:-Math.PI/2},{x:rnd(130,230),y:A.t+50,a:Math.PI/2}].map(s=>({...s,pts:[],d:0,g:0}));S.bt=[0,0];S.bj=[[0,-1],[0,1]];S.t=0},
  area:()=>({l:8,r:W-8,t:86,b:H-86}),
- hit(X,Y,p,skip){const A=this.area();if(X<A.l+4||X>A.r-4||Y<A.t+4||Y>A.b-4)return true;if(has(p,'ghost'))return false;
-  for(const q of[0,1]){const t=S.s[q].pts,n=t.length-(q===p?skip:0);for(let i=0;i<n;i++){const o=t[i];if(o&&(o.x-X)**2+(o.y-Y)**2<32)return true}}return false},
- /* turn towards wherever the stick points; let go and it runs straight */
- turn(p,s){const[a,b]=joy(p);return hyp(a,b)<.3?0:cl(angd(Math.atan2(b,a)-s.a)*5,-1,1)},
- step(dt){powStep(dt,['wipe','ghost'],o=>S.s.findIndex(s=>hyp(s.x-o.x,s.y-o.y)<26),120);S.t+=dt;S.s.forEach((s,p)=>{let t;const L=bots[p];
-   if(L>=0){if((S.bt[p]-=dt)<=0){S.bt[p]=[.26,.17,.1,.05][L];const far=[36,56,100,190][L];let best=-1;
-      for(const c of[0,-1,1]){let X=s.x,Y=s.y,a=s.a,i=0;for(;i<far;i+=5){if(c&&i<75)a+=c*5/28;X+=Math.cos(a)*5;Y+=Math.sin(a)*5;if(this.hit(X,Y,p,6))break}
-       const sc=i+(c?0:4)+(c===s.tr?3:0)+rnd(0,[34,24,11,2][L]);if(sc>best){best=sc;S.bd=S.bd||[];S.bd[p]=c}}s.tr=S.bd[p]}t=s.tr}
-   else t=this.turn(p,s);
-   if(L>=0)S.bj[p]=[Math.cos(s.a+t*1.1),Math.sin(s.a+t*1.1)];
-   const v=Math.min(98,72+S.t*1.3);s.a+=t*v/28*dt;s.x+=Math.cos(s.a)*v*dt;s.y+=Math.sin(s.a)*v*dt;s.d+=v*dt;
-   if(s.d>=3){s.d=0;s.g=(s.g+1)%62;s.pts.push(s.g>49?null:{x:s.x,y:s.y})}});
-  const d=[0,1].map(p=>this.hit(S.s[p].x,S.s[p].y,p,6));
+ wall(X,Y){const A=this.area();return X<A.l+7||X>A.r-7||Y<A.t+7||Y>A.b-7},
+ /* only the rival's line is dangerous */
+ cut(X,Y,p,q=36){if(has(p,'ghost'))return false;for(const o of S.s[1-p].pts)if(o&&(o.x-X)**2+(o.y-Y)**2<q)return true;return false},
+ ray(s,p,a,far){const c=Math.cos(a),d=Math.sin(a);for(let i=8;i<far;i+=6)if(this.wall(s.x+c*i,s.y+d*i))return i+(far-i)*.3;else if(this.cut(s.x+c*i,s.y+d*i,p,64))return i;return far},
+ go(p,a){const s=S.s[p];if(Math.abs(Math.cos(a-s.a))>.5)return;s.a=a;s.pts.push({x:s.x,y:s.y});sfx('tock',p?480:560)},
+ /* every short swipe sets a new heading; the finger can stay down */
+ move(p,X,Y,o){const a=X-o.sx,b=Y-o.sy;if(hyp(a,b)<16)return;o.sx=X;o.sy=Y;if(phase==='play')this.go(p,Math.abs(a)>Math.abs(b)?(a>0?0:Math.PI):(b>0?Math.PI/2:-Math.PI/2))},
+ step(dt){powStep(dt,['wipe','ghost'],o=>S.s.findIndex(s=>hyp(s.x-o.x,s.y-o.y)<28),110);S.t+=dt;const v=Math.min(200,78+S.t*2.4);
+  S.s.forEach((s,p)=>{const L=bots[p];
+   if(L>=0){if((S.bt[p]-=dt)<=0){S.bt[p]=[.34,.22,.13,.07][L];const far=[40,62,130,230][L],e=S.s[1-p],tx=e.x+Math.cos(e.a)*70,ty=e.y+Math.sin(e.a)*70,D=hyp(tx-s.x,ty-s.y)||1;let b=-1e9,k=s.a;
+      for(const t of[0,-Math.PI/2,Math.PI/2]){const a=s.a+t,sc=this.ray(s,p,a,far)+(t?0:14)+((tx-s.x)*Math.cos(a)+(ty-s.y)*Math.sin(a))/D*[0,3,18,34][L]+rnd(0,[52,38,14,4][L]);if(sc>b){b=sc;k=a}}if(k!==s.a)this.go(p,k)}
+    S.bj[p]=[Math.cos(s.a),Math.sin(s.a)]}
+   else{const a=key(p,'r')-key(p,'l'),b=key(p,'d')-key(p,'u');if(a)this.go(p,a>0?0:Math.PI);else if(b)this.go(p,b>0?Math.PI/2:-Math.PI/2)}
+   if(this.wall(s.x+Math.cos(s.a)*v*dt,s.y+Math.sin(s.a)*v*dt)){const l=s.a-Math.PI/2,q=s.a+Math.PI/2;this.go(p,this.ray(s,p,l,400)>this.ray(s,p,q,400)?l:q);S.bj[p]=[Math.cos(s.a),Math.sin(s.a)]}
+   s.x+=Math.cos(s.a)*v*dt;s.y+=Math.sin(s.a)*v*dt;s.d+=v*dt;if(s.d>=3){s.d=0;s.g=(s.g+1)%80;s.pts.push(s.g>66&&S.t<16?null:{x:s.x,y:s.y})}});
+  if(S.t>45)return point(-1,1,'Time up');
+  const d=[0,1].map(p=>this.cut(S.s[p].x,S.s[p].y,p));
   if(d[0]||d[1]){sfx('crash');d.forEach((k,p)=>k&&burst(S.s[p].x,S.s[p].y,34,[COL[p],'#fff',SUN],300,.8));point(d[0]&&d[1]?-1:d[0]?1:0)}},
  draw(){const A=this.area();box(A.l,A.t,A.r-A.l,A.b-A.t,14,'#5a1d15');big('#742d22');
-  for(const p of[0,1])side(p,h=>{box(8,h-78,W-16,70,16,COL[p]);const on=[...ptr.values()].some(o=>o.p===p);if(!on)txt('Drag to steer',W/2,h-42,26,ON[p])});
-  S.s.forEach((s,p)=>{x.strokeStyle=p?'#ff6a57':'#ffd12e';x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();let up=1;for(const o of s.pts){if(!o){up=1;continue}up?x.moveTo(o.x,o.y):x.lineTo(o.x,o.y);up=0}x.stroke();
-   x.globalAlpha=has(p,'ghost')?.5:1;face(s.x,s.y,10,p,s.a);x.globalAlpha=1});powDraw();sticks()},
+  for(const p of[0,1])side(p,h=>{box(8,h-78,W-16,70,16,COL[p]);txt('Swipe to turn',W/2,h-42,26,ON[p])});
+  S.s.forEach((s,p)=>{x.strokeStyle=p?'#ff6a57':'#ffd12e';x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();let up=1;for(const o of s.pts){if(!o){up=1;continue}up?x.moveTo(o.x,o.y):x.lineTo(o.x,o.y);up=0}x.stroke()});
+  S.s.forEach((s,p)=>{x.globalAlpha=has(p,'ghost')?.5:1;face(s.x,s.y,11,p,s.a);x.globalAlpha=1});powDraw()},
  art:f=>`<rect width="160" height="96" fill="#5a1d15"/><path d="M-5 74C30 74 30 28 60 28S84 60 72 72" fill="none" stroke="#ffd12e" stroke-width="9" stroke-linecap="round"/><path d="M165 26C130 26 134 78 104 78S96 40 108 30" fill="none" stroke="#ff6a57" stroke-width="9" stroke-linecap="round"/>${f(70,72,13,0)}${f(109,28,13,1)}`},
 
 {id:'snap',c:'Quick',name:'Star snap',goal:5,bg:INK,how:'Shapes flip in the middle. Tap your side only when the star shows. Tap a fake and you lose the point. A star on pink scores double.',keys:'up arrow or W',
@@ -471,9 +475,9 @@ const games=[
  art:f=>`<rect width="160" height="96" fill="#3f1c10"/>${[0,1,2,3,4,5].map(i=>`<rect x="${29+i%3*35}" y="${14+(i/3|0)*35}" width="32" height="32" rx="8" fill="${PAPER}"/>`).join('')}${f(45,30,12,0)}${f(80,30,12,1)}${f(80,65,12,0)}<g opacity=".35">${f(115,65,12,1)}</g>`}
 ];
 </script>
-<script src="more.js"></script>
-<script src="demo.js"></script>
-<script src="party.js"></script>
+<script src="more.js?v=8"></script>
+<script src="demo.js?v=8"></script>
+<script src="party.js?v=8"></script>
 <script>
 /* big scores in the field, each facing its player */
 function big(c,edge){const o=edge?Math.min(52,(H/2-156)/2-14):H*.27;const e=Math.max(26,o);
