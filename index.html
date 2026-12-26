@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Two Thumbs duel games</title>
-<meta name="claude:search" content="Two Thumbs is a set of thirty quick two-player duels on one phone: air hockey, tanks, football, racing, bomb tag, dice, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a party mode with instant forfeits, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
+<meta name="claude:search" content="Two Thumbs is a set of thirty quick two-player duels on one phone: air hockey, tanks, football, racing, bomb tag, dice, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a party mode where the loser does an instant forfeit, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
@@ -18,7 +18,20 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 
 <style>
 #home{position:relative;min-height:100%;display:flex;flex-direction:column}
-#poster{display:block;width:100%;height:clamp(190px,34vh,340px);background:var(--red)}
+#poster{display:block;width:100%;height:clamp(220px,42vh,420px);background:var(--red)}
+.tab{flex:1;display:flex;flex-direction:column}.tab.floor{display:block;padding-top:14px}.tab h1{padding-right:104px}
+.stagey{position:relative}.fan{position:absolute;left:0;right:0;bottom:-18px;display:flex;justify-content:center}
+.fan i{width:92px;height:124px;border-radius:14px;background:var(--ink);color:var(--sun);border:4px solid #fff;display:grid;place-items:center;font:400 46px/1 "Lilita One",sans-serif;transform:rotate(-13deg) translate(16px,8px)}
+.fan i:last-child{transform:rotate(13deg) translate(-16px,8px)}.fan #tease{position:relative;z-index:1;width:124px;height:150px;transform:none;background:var(--paper);color:var(--ink);border-color:var(--ink);font-size:18px;line-height:1.15;text-align:center;padding:8px;margin:-26px 0 0}
+#tease.flip2{animation:fl .5s}@keyframes fl{0%{transform:scaleX(1)}50%{transform:scaleX(0) translateY(-10px)}100%{transform:scaleX(1)}}
+#t-party h1{padding:0}#t-party .floor{padding-top:32px;text-align:center}#t-party h2{margin-top:30px;font-size:28px}.sub{margin:4px 0 0;font-size:17px}
+#go{width:100%;margin-top:14px;background:var(--sun);color:var(--ink);border-radius:22px;padding:16px;font:400 34px/1 "Lilita One",sans-serif;box-shadow:0 7px 0 var(--deep)}#go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--deep)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}.duo button{font-size:15px;padding:0}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));text-align:left}.steps li{background:var(--deep);border-radius:18px;padding:12px 16px}.steps b{display:block;font:400 22px/1.2 "Lilita One",sans-serif;color:var(--sun)}
+#pf{display:flex;gap:8px;margin-top:10px}#pi{flex:1;font:700 16px Nunito,sans-serif;border:0;border-radius:14px;padding:0 14px;height:48px;background:var(--paper);color:var(--ink);-webkit-user-select:text;user-select:text}.y{background:var(--sun);color:var(--ink);border-radius:14px;padding:0 18px;font-weight:900}
+#pl{list-style:none;margin:8px 0 0;padding:0;text-align:left}#pl li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--deep);overflow-wrap:anywhere}#pl button{text-decoration:underline}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:14px}.pair .cup{margin:0}
+#nav{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}#nav button{color:#e3b9ae;font-size:14px;line-height:1.1;padding:6px 0;border-radius:14px;display:grid;justify-items:center;gap:2px}#nav svg{width:26px;height:26px}#nav [aria-current]{color:var(--sun)}
 .floor{background:var(--floor);color:var(--paper);flex:1;padding:18px 16px 32px}
 .in{max-width:760px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:end;gap:12px}
@@ -40,16 +53,12 @@ h1{font-size:clamp(36px,10vw,52px)}
 .tile span{display:block;padding:8px 12px 5px;font:400 19px/1.1 "Lilita One",sans-serif}
 .cup{width:100%;margin-top:14px;background:var(--sun);color:var(--ink);border-radius:18px;padding:12px 16px;font:400 22px/1.1 "Lilita One",sans-serif}
 .cup small{display:block;font:700 15px/1.3 Nunito,sans-serif;margin-top:2px}
-.aud{position:absolute;left:12px;top:10px;display:flex;gap:6px;z-index:1}
+#home>.aud{position:absolute;right:12px;top:10px;display:flex;gap:6px;z-index:1}
 [data-aud]{background:var(--ink);color:var(--paper);border-radius:14px;width:44px;height:44px;padding:0;display:grid;place-items:center}
 [data-aud] svg{width:26px;height:26px}[data-aud] .sl{display:none}[data-aud][aria-pressed=false]{color:#c99a92}[data-aud][aria-pressed=false] .sl{display:block}[data-aud][aria-pressed=false] .on{display:none}
 .gh{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
 #any{background:var(--deep);border-radius:14px;padding:0 16px}.mst{margin:2px 0 0}#cat{margin-top:10px}#cat button{padding:0;font-size:15px}
 .tile em{display:flex;gap:4px;padding:0 12px 11px}.tile em i{width:15px;height:15px;background:#d8cfb4;clip-path:polygon(50% 0,63% 34%,100% 37%,71% 60%,81% 97%,50% 76%,19% 97%,29% 60%,0 37%,37% 34%)}.tile em i.on{background:#f59b00}
-#pbtn{width:100%;margin-top:14px;background:var(--ink);color:var(--paper);border-radius:18px;padding:16px;text-align:left;border:3px solid var(--sun)}#pbtn b{display:block;font:400 28px/1.1 "Lilita One",sans-serif;color:var(--sun)}
-#party{position:fixed;inset:0;overflow:auto;background:var(--floor);color:var(--paper);padding:20px 16px 40px;z-index:2}#party .in>p{margin:8px 0 0}#party h2{font-size:40px}#party h3{font-size:22px;margin-top:24px}
-#party ol{margin:8px 0 0;padding-left:22px}#pf{display:flex;gap:8px;margin-top:10px}#pi{flex:1;font:700 16px Nunito,sans-serif;border:0;border-radius:14px;padding:0 14px;height:48px;background:var(--paper);color:var(--ink);-webkit-user-select:text;user-select:text}
-#party .y{background:var(--sun);color:var(--ink);border-radius:14px;padding:0 18px;font-weight:900}#party .go{width:100%;margin-top:12px;padding:14px;font:400 24px/1.1 "Lilita One",sans-serif}#pl{list-style:none;margin:8px 0 0;padding:0}#pl li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--deep);overflow-wrap:anywhere}#pl button,#px{text-decoration:underline}
 .pc{width:min(360px,100%);flex:1 1 0;max-height:360px;display:flex;flex-direction:column;justify-content:center;overflow:auto}.pc h3{font-size:clamp(24px,7vw,32px)}.pc p{margin:4px 0 10px}.pc .ps{font:400 26px/1 "Lilita One",sans-serif}
 .pc .row{margin-top:10px}
 .cards{display:flex;gap:10px;justify-content:center;margin-top:8px}.card .back{width:88px;min-width:0;height:124px;font:400 52px/1 "Lilita One",sans-serif;background:var(--ink);color:var(--sun);border:4px solid #fff;padding:0}.card .big{flex:1;min-width:0;padding:10px 8px;font-size:15px;line-height:1.2}
@@ -58,7 +67,7 @@ h1{font-size:clamp(36px,10vw,52px)}
 #daily{width:100%;margin-top:14px;background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 16px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
 #daily b{font:400 20px/1.1 "Lilita One",sans-serif}#daily i{font:400 20px/1 "Lilita One",sans-serif}
 #daily u{grid-column:1/-1;height:10px;border-radius:5px;background:#ecd9b4;margin-top:6px;overflow:hidden}#daily u s{display:block;height:100%;background:var(--red)}
-#ward{margin-top:26px}#ward .top b{font:400 24px/1 "Lilita One",sans-serif;color:var(--sun);flex:none}
+#ward .top b{font:400 24px/1 "Lilita One",sans-serif;color:var(--sun);flex:none}
 #who button[data-v="0"][aria-pressed=true]{background:var(--sun);color:var(--ink)}#who button[data-v="1"][aria-pressed=true]{background:var(--red);color:#fff}
 #hats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:10px}
 #hats button{background:var(--deep);border-radius:18px;padding:6px 4px 10px;font-size:15px;line-height:1.2}
@@ -68,34 +77,40 @@ h1{font-size:clamp(36px,10vw,52px)}
 </style>
 <main id="home">
 <div class="aud"><button data-aud="mus" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.5V5.5L19 3.5V15.5" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 9L19 7" stroke="currentColor" stroke-width="2.4"/><ellipse cx="6.4" cy="17.8" rx="3.1" ry="2.6" fill="currentColor"/><ellipse cx="16.4" cy="15.8" rx="3.1" ry="2.6" fill="currentColor"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button data-aud="snd" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9.2h3.6L12 4.6v14.8l-5.4-4.6H3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="on" d="M15.3 9a4.2 4.2 0 0 1 0 6M17.8 6.2a8.2 8.2 0 0 1 0 11.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
-<svg id="poster" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A red thumb and a yellow thumb with faces, squaring up from opposite ends">
+<section id="t-party" class="tab">
+<div class="stagey"><svg id="poster" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A red thumb and a yellow thumb with faces, squaring up from opposite ends">
 <path d="M232 -200H900V440H168z" fill="#ffc20e"/>
 <path d="M200 120L-60 60M200 120L460 40M200 120L-40 200M200 120L440 190M200 120L150 -40M200 120L250 280" stroke="#fff" stroke-opacity=".2" stroke-width="22"/>
 <path d="M200 62l13 33 33-17-13 34 36 9-34 16 19 31-36-10-6 37-19-32-27 26 5-37-37 3 28-25-29-23 37-2z" fill="#fff8e3"/>
 <g id="tb" transform="translate(98 74) rotate(9)"></g>
 <g id="tr" transform="translate(302 166) rotate(189)"></g>
-</svg>
+</svg><div class="fan" aria-hidden="true"><i>?</i><i id="tease"></i><i>?</i></div></div>
 <div class="floor"><div class="in">
-<div class="top"><div><h1>Two Thumbs</h1><p>Thirty duels, two people, one phone.</p></div>
-<button id="tally" aria-label="Reset the running score"><b><span class="b" id="tA">0</span> : <span class="r" id="tB">0</span></b><small>Reset score</small></button></div>
+<h1>Two Thumbs</h1><p class="sub">Lose a duel. Do a forfeit. Right now.</p>
+<button id="go">Play party</button>
+<div class="duo"><div class="seg" id="len"><button data-v="3">First to 3</button><button data-v="5">First to 5</button></div><div class="seg" id="quiet"><button data-v="0">Go loud</button><button data-v="1">Quiet</button></div></div>
+<h2>How it works</h2>
+<ol class="steps"><li><b>Duel</b>A quick game, picked at random from thirty.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
+<h2>Your own forfeits</h2><p class="sub">Things people can do right now, in 20 seconds. They stay on this phone.</p>
+<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul>
+</div></div></section>
+<section id="t-games" class="tab floor" hidden><div class="in">
+<h1>Games</h1>
 <div class="seg" id="mode"><button data-v="two">2 players</button><button data-v="bot">Play the bot</button></div>
 <div class="seg" id="lvl"><button data-v="0">Easy</button><button data-v="1">Normal</button><button data-v="2">Hard</button><button data-v="3">Brutal</button></div>
-<button id="pbtn"><span><b>Party mode</b>Lose a duel, do a forfeit on the spot.</span></button>
+<div class="pair"><button id="tally" aria-label="Reset the running score"><b><span class="b" id="tA">0</span> : <span class="r" id="tB">0</span></b><small>Reset score</small></button><button class="cup" id="cup">Play the cup<small>Random duels. First to win three takes it.</small></button></div>
 <button id="daily"><b id="dT"></b><i id="dN"></i><span id="dR"></span><u><s id="dB"></s></u></button>
-<button class="cup" id="cup">Play the cup<small>Random duels. First to win three takes it.</small></button>
 <div class="gh"><h2>Pick a duel</h2><button id="any">Surprise me</button></div>
 <p class="mst"><span id="mst"></span></p>
 <div class="seg" id="cat"><button data-v="All">All</button><button data-v="Action">Action</button><button data-v="Sport">Sport</button><button data-v="Brain">Brain</button><button data-v="Quick">Quick</button></div>
 <div id="grid"></div>
-<div id="ward"><div class="top"><div><h2>Hats</h2><p>Every duel earns coins. Winning earns more.</p></div><b id="coins"></b></div>
-<div class="seg" id="who"><button data-v="0">Yellow</button><button data-v="1">Red</button></div><div id="hats"></div></div>
-</div></div>
+</div></section>
+<section id="t-hats" class="tab floor" hidden><div class="in" id="ward">
+<h1>Hats</h1><div class="top"><p>Every duel earns coins. Winning earns more.</p><b id="coins"></b></div>
+<div class="seg" id="who"><button data-v="0">Yellow</button><button data-v="1">Red</button></div><div id="hats"></div>
+</div></section>
+<nav id="nav" aria-label="Main"><button data-tab="party"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor" transform="rotate(-10 10 10)"/><path d="M17.5 7.2l1.6.5a2 2 0 0 1 1.3 2.5l-2.9 8.7a2 2 0 0 1-2.5 1.3l-5-1.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Party</button><button data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.4" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2.4" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2.4" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="2.4" fill="currentColor"/></svg>Games</button><button data-tab="hats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10V15H7z" fill="currentColor"/><path d="M3 17.5h18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Hats</button></nav>
 </main>
-<section id="party" hidden><div class="in"><button id="px">Back</button><h2>Party mode</h2>
-<ol><li>Play quick duels, picked at random.</li><li>The loser picks a mystery card and does it straight away.</li><li>The winner judges. Chicken out and they get a free point.</li></ol>
-<button class="y go" data-goal="3">Quick party<br>first to 3</button><button class="y go" data-goal="5">Full party<br>first to 5</button>
-<h3>Add your own forfeits</h3><p>Things people can do right now, in 20 seconds. They stay on this phone.</p>
-<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul></div></section>
 
 <style>
 #play{position:fixed;inset:0;background:var(--ink);display:flex;flex-direction:column;align-items:center;overscroll-behavior:none}
@@ -125,7 +140,7 @@ const $=i=>document.getElementById(i),RED='#e3231c',YEL='#ffc20e',INK='#3b0d0a',
 const COL=[YEL,RED],NAME=['Yellow','Red'],ON=[INK,'#fff']; // ON: text colour that reads on each player's colour
 /* SUN is the mint accent for items, highlights and countdowns; players own yellow and red */
 /* ---------- saved settings ---------- */
-let P={mode:'two',lvl:1,snd:true,mus:true,two:[0,0],bot:[0,0],coins:30,own:[0],hat:[0,0],streak:0,best:0,day:{d:'',n:0},beat:{},seen:{}};
+let P={mode:'two',lvl:1,snd:true,mus:true,two:[0,0],bot:[0,0],coins:30,own:[0],hat:[0,0],streak:0,best:0,day:{d:'',n:0},beat:{},seen:{},own_f:[],len:3,quiet:0};
 try{P={...P,...JSON.parse(localStorage.getItem('twothumbs')||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem('twothumbs',JSON.stringify(P))}catch(e){}};
 /* ---------- sound: everything is synthesised, so there are no files to load ---------- */
@@ -537,7 +552,8 @@ $('pause').onclick=pause;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();ac?.suspend()}else ac?.resume()});
 function paint(){
   $('tA').textContent=P[P.mode][0];$('tB').textContent=P[P.mode][1];for(const b of document.querySelectorAll('[data-aud]'))b.setAttribute('aria-pressed',P[b.dataset.aud]);
-  const t=today(),n=Math.min(3,P.day.n);$('dT').textContent='Daily duel: '+t.g.name;$('dN').textContent=n+' / 3';$('dR').textContent=n<3?'Play three rounds for 40 bonus coins':'Done. A new one arrives tomorrow';$('dB').style.width=n/3*100+'%';shelf();wardrobe();$('lvl').hidden=P.mode!=='bot';
+  const t=today(),n=Math.min(3,P.day.n);$('dT').textContent='Daily duel: '+t.g.name;$('dN').textContent=n+' / 3';$('dR').textContent=n<3?'Play three rounds for 40 bonus coins':'Done. A new one arrives tomorrow';$('dB').style.width=n/3*100+'%';for(const b of $('len').children)b.setAttribute('aria-pressed',+b.dataset.v===P.len);for(const b of $('quiet').children)b.setAttribute('aria-pressed',+b.dataset.v===+P.quiet);
+  shelf();wardrobe();$('lvl').hidden=P.mode!=='bot';
   for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.v===P.mode);
   for(const b of $('lvl').children)b.setAttribute('aria-pressed',+b.dataset.v===P.lvl);
 }
@@ -568,8 +584,15 @@ $('who').onclick=e=>{const v=e.target.dataset.v;if(v){who=+v;wardrobe()}};
 $('hats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.h;
   if(!P.own.includes(i)){if(P.coins<HAT[i][1]){sfx('foul');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');b.querySelector('small').textContent=(HAT[i][1]-P.coins)+' more needed';return}P.coins-=HAT[i][1];P.own.push(i);sfx('coin')}
   P.hat[who]=i;save();wardrobe()};
-$('pbtn').onclick=partyOpen;$('px').onclick=()=>$('party').hidden=true;
-for(const b of document.querySelectorAll('[data-goal]'))b.onclick=()=>partyStart(+b.dataset.goal);
+/* tabs */
+function tabTo(t){for(const k of['party','games','hats'])$('t-'+k).hidden=k!==t;for(const b of $('nav').children)b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){tabTo(b.dataset.tab);scrollTo(0,0)}};
+$('go').onclick=()=>partyStart(P.len);
+$('len').onclick=e=>{const v=e.target.dataset.v;if(v){P.len=+v;save();paint()}};
+$('quiet').onclick=e=>{const v=e.target.dataset.v;if(v){P.quiet=+v;save();paint();tease()}};
+function tease(){if(G||$('t-party').hidden||document.hidden)return;const c=$('tease');c.classList.remove('flip2');void c.offsetWidth;c.classList.add('flip2');setTimeout(()=>c.textContent=pick(dares().filter(d=>d[1]&&d[0].length<46))[0],calm?0:240)}
+$('tease').textContent='Talk like a robot until time runs out';if(!calm)setInterval(tease,2800);
+partyList();tabTo('party');
 $('pf').onsubmit=e=>{e.preventDefault();const t=$('pi').value.trim();if(!t||P.own_f.length>29)return;P.own_f.push(t);$('pi').value='';save();partyList()};
 $('pl').onclick=e=>{const i=e.target.dataset.rm;if(i!=null){P.own_f.splice(+i,1);save();partyList()}};
 $('daily').onclick=()=>{cup=null;start(today().g)};

@@ -4,26 +4,28 @@ const goalOf=g=>party?Math.max(1,Math.ceil(g.goal/2)):g.goal;
 const aimOf=g=>party&&g.goal>1?(goalOf(g)>1?`First to ${goalOf(g)}.`:'One round decides it.'):g.aim||`First to ${g.goal}.`;
 /* [text, seconds]; no seconds means it lasts through the next duel */
 const DARE=[
-['Dance with no music',15],['Do your best chicken impression',10],['Walk like a model across the room and back',20],['Talk like a robot until time runs out',20],
-['Do a slow-motion replay of how you just lost',15],['Sing Happy Birthday to your rival',20],['Be a statue. No moving, no laughing',20],['Act out an animal until your rival guesses it',30],
+['Dance with no music',15,1],['Do your best chicken impression',10],['Walk like a model across the room and back',20,1],['Talk like a robot until time runs out',20],
+['Do a slow-motion replay of how you just lost',15,1],['Sing Happy Birthday to your rival',20],['Be a statue. No moving, no laughing',20,1],['Act out an animal until your rival guesses it',30,1],
 ['Read the news about your terrible defeat',20],['Do five star jumps, counting out loud',15],['Make three different animal noises',10],['Be a waiter and take your rival’s order',20],
-['Laugh like a film villain',8],['Say the alphabet backwards, as far as you can',20],['Say “red lorry, yellow lorry” five times, fast',12],['Give your rival three real compliments',20],
-['Pull your ugliest face and hold it',8],['Sing everything you say, opera style',15],['Tell a joke. If nobody laughs, tell another',30],['Describe your day using only sound effects',15],
-['Bow and say “You are the master” three times',10],['Keep a straight face while your rival tries to make you laugh',20],['Play air guitar like a rock star',12],['Invent a secret handshake with your rival',20],
-['Do an impression of someone you both know',15],['Sell the nearest object like a TV advert',20],['Moonwalk',10],['Say your name backwards, then introduce yourself',10],
-['Stare at your rival without blinking',12],['Be a cat that wants attention',12],
-['Use your other hand'],['Use only your little finger'],['Keep one eye closed'],['Hum the whole time'],['Say “meow” after every point'],['No talking and no laughing'],
-['Keep your tongue out'],['Cheer for your rival at every point'],['Commentate like a sports presenter'],['Call your rival “Boss”'],['Play standing up']];
-const FINALE=[['Make up a song about how great your rival is',30],['Give your losing speech, like at an award show',30],['Dance while your rival calls out the moves',30],['Be your rival’s butler',60],['Do an impression of your rival',30],['Act out your saddest movie scene ever',30]];
+['Laugh like a film villain',8],['Say the alphabet backwards, as far as you can',20],['Say “red lorry, yellow lorry” five times, fast',12],['Give your rival three real compliments',20,1],
+['Pull your ugliest face and hold it',8,1],['Sing everything you say, opera style',15],['Tell a joke. If nobody laughs, tell another',30],['Describe your day using only sound effects',15],
+['Bow and say “You are the master” three times',10],['Keep a straight face while your rival tries to make you laugh',20],['Play air guitar like a rock star',12,1],['Invent a secret handshake with your rival',20,1],
+['Do an impression of someone you both know',15],['Sell the nearest object like a TV advert',20],['Moonwalk',10,1],['Say your name backwards, then introduce yourself',10],
+['Stare at your rival without blinking',12,1],['Be a cat that wants attention',12],
+['Mime being stuck in a glass box',12,1],['Draw your rival’s face in the air with your nose',12,1],['Tell a story using only your eyebrows',15,1],['Act out making breakfast, with no words',20,1],
+['Use your other hand',0,1],['Use only your little finger',0,1],['Keep one eye closed',0,1],['Hum the whole time'],['Say “meow” after every point'],['No talking and no laughing',0,1],
+['Keep your tongue out',0,1],['Cheer for your rival at every point'],['Commentate like a sports presenter'],['Call your rival “Boss”'],['Play standing up',0,1]];
+const FINALE=[['Make up a song about how great your rival is',30],['Give your losing speech, like at an award show',30],['Dance while your rival points out the moves',30,1],['Be your rival’s butler',60,1],['Do an impression of your rival',30],['Act out your saddest silent movie scene',30,1]];
+const dares=()=>P.quiet?DARE.filter(d=>d[2]):DARE;
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pt=(k,t,c='')=>`<button data-pt="${k}" class="${c}">${t}</button>`;
 /* one card each, facing its player; f(p) gives the inside */
 function halves(f){show([1,0].map(p=>`<div class="card pc ${p?'r flip':''}">${f(p)}</div>`).join(''))}
 function partyDeal(final){
-  const L=party;if(final)return shuf(FINALE.slice()).slice(0,3);
-  if(L.deck.length<4)L.deck=shuf([...DARE,...P.own_f.map(t=>[t,20])]);return L.deck.splice(-3);
+  const L=party;if(final)return shuf(FINALE.filter(d=>!P.quiet||d[2])).slice(0,3);
+  if(L.deck.length<4)L.deck=shuf([...dares(),...P.own_f.map(t=>[t,20])]);return L.deck.splice(-3);
 }
-function partyStart(goal){P.own_f=P.own_f||[];cup=null;party={s:[0,0],goal,q:[],deck:[],note:null,done:[0,0],no:[0,0]};$('party').hidden=true;partyNext()}
+function partyStart(goal){P.own_f=P.own_f||[];cup=null;party={s:[0,0],goal,q:[],deck:[],note:null,done:[0,0],no:[0,0]};partyNext()}
 function partyNext(){if(!party.q.length)party.q=shuf(games.slice());party.jobDone=null;start(party.q.pop())}
 const partyNote=p=>party?.note&&party.note.p===p?`<p class="note">This duel: ${esc(party.note.t)}</p>`:'';
 const tally=p=>`<p class="ps">${party.s[p]} : ${party.s[1-p]}</p>`;
@@ -62,5 +64,4 @@ function partyTap(b){
   if(k==='next')return partyNext();if(k==='again')return partyStart(L.goal);
 }
 /* set-up screen */
-function partyOpen(){P.own_f=P.own_f||[];$('party').hidden=false;partyList();$('party').scrollTop=0}
 function partyList(){$('pl').innerHTML=P.own_f.map((t,i)=>`<li><span>${esc(t)}</span><button data-rm="${i}" aria-label="Remove ${esc(t)}">Remove</button></li>`).join('')}
