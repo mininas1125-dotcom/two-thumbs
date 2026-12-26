@@ -92,7 +92,7 @@ h1{font-size:clamp(36px,10vw,52px)}
 <h2>How it works</h2>
 <ol class="steps"><li><b>Duel</b>A quick game, picked at random from 29.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
 <h2>Your own forfeits</h2><p class="sub">Things people can do right now, in 20 seconds. They stay on this phone.</p>
-<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver">Test version 8</p>
+<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver">Test version 9</p>
 </div></div></section>
 <section id="t-games" class="tab floor" hidden><div class="in">
 <h1>Games</h1>
@@ -475,9 +475,9 @@ const games=[
  art:f=>`<rect width="160" height="96" fill="#3f1c10"/>${[0,1,2,3,4,5].map(i=>`<rect x="${29+i%3*35}" y="${14+(i/3|0)*35}" width="32" height="32" rx="8" fill="${PAPER}"/>`).join('')}${f(45,30,12,0)}${f(80,30,12,1)}${f(80,65,12,0)}<g opacity=".35">${f(115,65,12,1)}</g>`}
 ];
 </script>
-<script src="more.js?v=8"></script>
-<script src="demo.js?v=8"></script>
-<script src="party.js?v=8"></script>
+<script src="more.js?v=9"></script>
+<script src="demo.js?v=9"></script>
+<script src="party.js?v=9"></script>
 <script>
 /* big scores in the field, each facing its player */
 function big(c,edge){const o=edge?Math.min(52,(H/2-156)/2-14):H*.27;const e=Math.max(26,o);
@@ -487,14 +487,19 @@ function draw(){
   x.setTransform(K,0,0,K,0,0);x.fillStyle=G.bg;x.fillRect(0,0,W,H);x.save();x.beginPath();x.rect(0,0,W,H);x.clip();if(shake)x.translate(rnd(-1,1)*shake,rnd(-1,1)*shake);G.draw();
   if(phase==='count'){disc(W/2,H/2,46,INK);const n=Math.ceil(tm/.55);const u=1-(tm%.55)/.55;txt(n,W/2,H/2+2,54+Math.max(0,30-u*110),SUN)}
   if(phase==='point'){const y=G.id==='snap'?null:H/2;if(y!=null){box(20,y-34,W-40,68,20,S.msg?INK:COL[lastScorer]);txt(S.msg||NAME[lastScorer]+' scores',W/2,y+1,32,S.msg?'#fff':ON[lastScorer],!S.msg&&lastScorer&&bots[1]<0)}}
+  if(phase==='play')for(const p of waitFor()){const y=p?H*.2:H*.8,z=1+Math.sin(performance.now()/180)*.04;x.save();x.translate(W/2,y);if(p)x.rotate(Math.PI);x.scale(z,z);box(-118,-28,236,56,28,INK);box(-114,-24,228,48,24,COL[p]);txt('Touch to start',0,2,28,ON[p]);x.restore()}
   if(phase==='over'){const w=score[0]>score[1]?0:1;box(14,H/2-44,W-28,88,24,COL[w]);txt(NAME[w]+' wins!',W/2,H/2+2,46,ON[w],w&&bots[1]<0)}
   fxDraw();x.restore();
 }
 const ST=1/120;let last=0,acc=0,pc=0,mp=false,run=false;
+/* fast games stand still until every person playing has touched their side */
+const LIVE=new Set('hockey rally sumo trails flap ice bomb snack paint tanks blast'.split(' '));
+let touched=[0,0];
+const waitFor=()=>LIVE.has(G.id)?[0,1].filter(p=>bots[p]<0&&!touched[p]):[];
 function tick(dt){
   if(phase==='count'){tm-=dt;const n=Math.ceil(tm/.55);if(n!==pc){pc=n;sfx(n?'count':'go')}if(tm<=0)phase='play'}
-  else if(phase==='play')G.step(dt);
-  else if(phase==='point'){tm-=dt;if(tm<=0){if(Math.max(...score)>=goalOf(G))over();else{mood[0]=mood[1]=0;G.init();phase='count';tm=.55;pc=1;if(Math.max(...score)===goalOf(G)-1&&!mp){mp=true;tm=1.1;pc=2;sfx('match');say('Match point!',W/2,H*.7,0,SUN,36);if(bots[1]<0)say('Match point!',W/2,H*.3,1,SUN,36)}}}}
+  else if(phase==='play'){for(const o of ptr.values())touched[o.p]=1;if(!waitFor().length)G.step(dt)}
+  else if(phase==='point'){tm-=dt;if(tm<=0){if(Math.max(...score)>=goalOf(G))over();else{mood[0]=mood[1]=0;touched=[0,0];G.init();phase='count';tm=.55;pc=1;if(Math.max(...score)===goalOf(G)-1&&!mp){mp=true;tm=1.1;pc=2;sfx('match');say('Match point!',W/2,H*.7,0,SUN,36);if(bots[1]<0)say('Match point!',W/2,H*.3,1,SUN,36)}}}}
 }
 function loop(t){
   if(!G){run=false;return}const d=Math.min(.05,Math.max(0,(t-last)/1000));last=t;if(phase!=='paused')fxStep(d);if(freeze>0)freeze-=d;else acc+=d;
@@ -504,20 +509,20 @@ function loop(t){
 /* ---------- input ---------- */
 const at=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H}};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!G)return;const o=at(e);o.p=bots[1]>=0?0:o.y<H/2?1:0;
-  try{cv.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,o);o.sx=o.x;o.sy=o.y;held[o.p]++;G.drag?.call(G,o.p,o.x,o.y);G.down?.call(G,o.p,o.x,o.y,o);G.press?.call(G,o.p);G.tap?.call(G,o.x,o.y)});
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,o);o.sx=o.x;o.sy=o.y;held[o.p]++;touched[o.p]=1;G.drag?.call(G,o.p,o.x,o.y);G.down?.call(G,o.p,o.x,o.y,o);G.press?.call(G,o.p);G.tap?.call(G,o.x,o.y)});
 cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o||!G)return;Object.assign(o,at(e));G.move?.call(G,o.p,o.x,o.y,o);G.drag?.call(G,o.p,o.x,o.y)});
 const lift=e=>{const o=ptr.get(e.pointerId);if(o){held[o.p]=Math.max(0,held[o.p]-1);ptr.delete(e.pointerId);if(e.type==='pointerup')G?.up?.call(G,o.p,o.x,o.y,o)}};
 for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,lift);
 for(const n of['touchstart','touchmove'])cv.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(!G)return;if(e.code==='Escape')return pause();if(e.target.tagName==='BUTTON')return;
-  if(/^Arrow/.test(e.code))e.preventDefault();if(!e.repeat){keys.add(e.code);if(G.press){if(e.code==='ArrowUp')G.press(0);if(e.code==='KeyW'&&bots[1]<0)G.press(1)}}});
+  if(/^Arrow/.test(e.code))e.preventDefault();if(!e.repeat){keys.add(e.code);for(const p of[0,1])if(Object.values(KEY[p]).includes(e.code))touched[p]=1;if(G.press){if(e.code==='ArrowUp')G.press(0);if(e.code==='KeyW'&&bots[1]<0)G.press(1)}}});
 addEventListener('keyup',e=>keys.delete(e.code));
 const clearIn=()=>{ptr.clear();keys.clear();held[0]=held[1]=0};
 /* ---------- screens ---------- */
 const ov=$('ov'),touch=matchMedia('(pointer:coarse)').matches;
 function show(h){ov.innerHTML=h;ov.hidden=false}
-function fresh(){mood[0]=mood[1]=0;parts=[];floats=[];shake=freeze=0;mp=false}
+function fresh(){touched=[0,0];mood[0]=mood[1]=0;parts=[];floats=[];shake=freeze=0;mp=false}
 function start(g){
   G=g;score=[0,0];lastScorer=Math.random()<.5?0:1;S={};clearIn();bots=[-1,P.mode==='bot'&&!party?P.lvl:-1];phase='ready';
   $('home').hidden=true;$('play').hidden=false;$('gname').textContent=g.name;fit();g.init();acc=0;fresh();last=performance.now();if(!run){run=true;requestAnimationFrame(loop)}

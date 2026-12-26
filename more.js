@@ -381,12 +381,12 @@ games.push(
  art:f=>bgr('#fffaf0')+`<path d="M-6 80C30 96 40 40 78 56S60 100 20 104zM-6 40q30-20 60 6t-20 30q-40 10-40-36z" fill="#ffcb2e"/><path d="M170 10C120-6 124 50 92 40S96-10 130-8zM166 50q-30 0-34 20t38 30z" fill="#f26a5e"/>`+f(76,58,17,0)+f(98,34,17,1)},
 
 {id:'ice',c:'Action',name:'Thin ice',goal:3,bg:'#14527a',how:'Drag to run. Ice breaks behind you, so never stop. Bubbles freeze new ice. Last one dry wins.',keys:'arrow keys or WASD',
- init(){pows();S.rn=Math.floor(H/51.4);S.y0=(H-S.rn*51.4)/2;S.g=Array(7*S.rn).fill(0);S.o=[{x:W/2,y:H-S.y0-26,a:0},{x:W/2,y:S.y0+26,a:0}];S.bj=[[0,0],[0,0]];S.bt=[0,0];S.wt=.6},
+ init(){pows();S.rn=Math.floor(H/51.4);S.y0=(H-S.rn*51.4)/2;S.g=Array(7*S.rn).fill(0);S.o=[{x:W/2,y:H-S.y0-26,a:0},{x:W/2,y:S.y0+26,a:0}];S.bj=[[0,0],[0,0]];S.bt=[0,0];S.wt=.8},
  cell(X,Y){const c=Math.floor(X/51.43),r=Math.floor((Y-S.y0)/51.4);return c<0||c>6||r<0||r>=S.rn?-1:r*7+c},
  ok(i){return i>=0&&S.g[i]<.6},
  room(i,l){const q=[i],s=new Set(q);while(q.length&&s.size<l){const k=q.shift(),c=k%7;for(const n of[k-7,k+7,c?k-1:-1,c<6?k+1:-1])if(n>=0&&n<S.g.length&&S.g[n]===0&&!s.has(n)){s.add(n);q.push(n)}}return s.size},
  step(dt){S.wt-=dt;powStep(dt,['heal'],o=>S.o.findIndex(q=>hyp(q.x-o.x,q.y-o.y)<36),90);
-  S.g=S.g.map((v,i)=>{if(v>0&&v<1){const n=v+dt/.62;if(n>=1){sfx('crack');burst((i%7+.5)*51.4,S.y0+((i/7|0)+.5)*51.4,6,['#d8f3ff','#8fd3f4'],110,.5)}return n}return v});const out=[0,0];
+  S.g=S.g.map((v,i)=>{if(v>0&&v<1){const n=v+dt/.72;if(n>=1){sfx('crack');burst((i%7+.5)*51.4,S.y0+((i/7|0)+.5)*51.4,6,['#d8f3ff','#8fd3f4'],110,.5)}return n}return v});const out=[0,0];
   S.o.forEach((o,p)=>{if(S.pw[p].heal>0){S.pw[p].heal=0;const i=this.cell(o.x,o.y);for(let r=-1;r<2;r++)for(let c=-1;c<2;c++){const k=i+r*7+c;if(k>=0&&k<S.g.length&&Math.abs(k%7-i%7)<2)S.g[k]=0}}
    const L=bots[p];if(L>=0&&(S.bt[p]-=dt)<=0){S.bt[p]=[.24,.15,.09,.06][L];let b=-1e9,m=[0,0];for(let i=0;i<16;i++){const a=i*TAU/16,c=Math.cos(a),d=Math.sin(a);let s=Math.cos(a-o.a)*1.2;for(let k=12;k<[45,75,110,130][L];k+=11){const X=o.x+c*k,Y=o.y+d*k,q=this.cell(X,Y);if(X<14||X>W-14||Y<S.y0+10||Y>H-S.y0-10||!this.ok(q)){s-=(140-k)*.16;break}s+=S.g[q]===0?1:-.2}if(L>1){const q=this.cell(o.x+c*56,o.y+d*56);if(q>=0&&S.g[q]===0)s+=this.room(q,20)*.35}s+=rnd(0,[6,3,1,.3][L]);if(s>b){b=s;m=[c,d]}}S.bj[p]=m}
    walk(o,p,158,dt,14);const i=this.cell(o.x,cl(o.y,S.y0+1,H-S.y0-1));if(S.wt<0){if(i>=0&&S.g[i]===0){S.g[i]=.01;sfx('tock',320)}if(i>=0&&S.g[i]>=1)out[p]=1}});
