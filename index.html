@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Two Thumbs duel games</title>
-<meta name="claude:search" content="Two Thumbs is a set of twenty-nine quick two-player duels on one phone: air hockey, tanks, football, bomb tag, dice, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a party mode where the loser does an instant forfeit, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
+<meta name="claude:search" content="Two Thumbs is a set of thirty quick two-player duels on one phone: air hockey, tanks, football, bomb tag, dice, cards, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a party mode where the loser does an instant forfeit, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
@@ -90,9 +90,9 @@ h1{font-size:clamp(36px,10vw,52px)}
 <button id="go">Play party</button>
 <div class="duo"><div class="seg" id="len"><button data-v="3">First to 3</button><button data-v="5">First to 5</button></div><div class="seg" id="quiet"><button data-v="0">Go loud</button><button data-v="1">Quiet</button></div></div>
 <h2>How it works</h2>
-<ol class="steps"><li><b>Duel</b>A quick game, picked at random from 29.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
+<ol class="steps"><li><b>Duel</b>A quick game, picked at random from thirty.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
 <h2>Your own forfeits</h2><p class="sub">Things people can do right now, in 20 seconds. They stay on this phone.</p>
-<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver">Test version 11</p>
+<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver">Test version 12</p>
 </div></div></section>
 <section id="t-games" class="tab floor" hidden><div class="in">
 <h1>Games</h1>
@@ -482,9 +482,9 @@ const games=[
  art:f=>`<rect width="160" height="96" fill="#3f1c10"/>${[0,1,2,3,4,5].map(i=>`<rect x="${29+i%3*35}" y="${14+(i/3|0)*35}" width="32" height="32" rx="8" fill="${PAPER}"/>`).join('')}${f(45,30,12,0)}${f(80,30,12,1)}${f(80,65,12,0)}<g opacity=".35">${f(115,65,12,1)}</g>`}
 ];
 </script>
-<script src="more.js?v=11"></script>
-<script src="demo.js?v=11"></script>
-<script src="party.js?v=11"></script>
+<script src="more.js?v=12"></script>
+<script src="demo.js?v=12"></script>
+<script src="party.js?v=12"></script>
 <script>
 /* big scores in the field, each facing its player */
 function big(c,edge){const o=edge?Math.min(52,(H/2-156)/2-14):H*.27;const e=Math.max(26,o);
@@ -500,7 +500,7 @@ function draw(){
 }
 const ST=1/120;let last=0,acc=0,pc=0,mp=false,run=false;
 /* fast games stand still until every person playing has touched their side */
-const LIVE=new Set('hockey rally sumo trails flap ice bomb snack paint tanks blast'.split(' '));
+const LIVE=new Set('hockey rally sumo trails flap ice bomb snack paint tanks blast cards'.split(' '));
 let touched=[0,0];
 const waitFor=()=>LIVE.has(G.id)?[0,1].filter(p=>bots[p]<0&&!touched[p]):[];
 function tick(dt){
@@ -580,7 +580,7 @@ $('tally').onclick=()=>{P[P.mode]=[0,0];save();paint()};
 $('cup').onclick=newCup;
 const sf=(X,Y,r,p)=>`<g transform="translate(${X} ${Y}) scale(${r/20})"><ellipse cx="2" cy="5" rx="20" ry="19" fill="#3b0d0a33"/><circle r="20" fill="${p?'#9c1310':'#c98500'}"/><circle cx="-1.5" cy="-2" r="18" fill="${COL[p]}"/><circle cx="-7" cy="-3" r="5.5" fill="#fff"/><circle cx="7" cy="-3" r="5.5" fill="#fff"/><circle cx="${p?-9:-5}" cy="-3" r="2.8" fill="${INK}"/><circle cx="${p?5:9}" cy="-3" r="2.8" fill="${INK}"/><path d="M-12-12L-3-8M12-12L3-8M-5 9Q0 6 5 9" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>`;
 let cat='All';
-const ORD='hockey tanks chain flick bomb sumo snack flip paint pins bend ice drop blast bonk sling rally trails dice snap curl heist rope odd flap boxes count blitz fade'.split(' ');for(const g of games)if(!ORD.includes(g.id))ORD.push(g.id);
+const ORD='hockey tanks chain cards flick bomb sumo snack flip paint pins bend ice drop blast bonk sling rally trails dice snap curl heist rope odd flap boxes count blitz fade'.split(' ');for(const g of games)if(!ORD.includes(g.id))ORD.push(g.id);
 const ART=games.map(g=>g.art(sf));
 function shelf(){
   $('grid').innerHTML=ORD.map(id=>games.findIndex(g=>g.id===id)).map(i=>[games[i],i]).map(([g,i])=>cat!=='All'&&g.c!==cat?'':`<button class="tile" data-i="${i}"><svg viewBox="0 0 160 96" aria-hidden="true">${ART[i]}</svg><span>${g.name}</span><em role="img" aria-label="${P.beat[g.id]||0} of 4 bot levels beaten">${[1,2,3,4].map(n=>`<i class="${(P.beat[g.id]||0)>=n?'on':''}"></i>`).join('')}</em></button>`).join('');

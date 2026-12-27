@@ -58,6 +58,11 @@ const PINK='#e0499a',TEAL='#19a7a0';
 
 const BOMBV=[.7,.83,.88,.94]; // hot bomb bot speed by level
 
+/* a playing card; both=true prints the number for each side of the phone */
+function card(X,Y,w,h,v,c,both,a=0){x.save();x.translate(X,Y);x.rotate(a);box(-w/2+2,-h/2+5,w,h,11,'#3b0d0a55');box(-w/2,-h/2,w,h,11,c);box(-w/2+4,-h/2+4,w-8,h-8,8,PAPER);
+  const num=(y,z,rot)=>{x.save();x.translate(0,y);if(rot)x.rotate(Math.PI);if(v)txt(v,0,1,z,INK);else star(0,0,z*.5,PINK);if(v===6||v===9)box(-z*.24,z*.42,z*.48,3.5,1.5,INK);x.restore()};
+  if(both){num(h*.24,h*.38);num(-h*.24,h*.38,1);box(-w/2+12,-1.5,w-24,3,1.5,'#e3cfa6')}else num(-2,h*.5);x.restore()}
+
 games.push(
 /* ===================== BRAIN ===================== */
 {id:'drop',c:'Brain',name:'Trapdoor four',goal:2,bg:'#17a398',how:'Drop pieces and line up four. Every eighth drop the floor opens and the bottom row falls out.',keys:'mouse',
@@ -223,6 +228,31 @@ games.push(
  step(dt){for(const p of[0,1]){S.l[p]-=dt;S.sp[p]=Math.max(0,S.sp[p]-dt*3);const L=bots[p];if(L>=0&&(S.bt[p]-=dt)<=0){S.bt[p]=[1.35,1,.74,.54][L]*rnd(.7,1.3);this.hit(p,S.o[p].indexOf(S.n[p]))}}},
  draw(){for(const p of[0,1])side(p,h=>{const g=(h-34)/3;S.o[p].forEach((v,i)=>{const X=10+i%4*85,Y=10+(i/4|0)*g,done=v<S.n[p];x.save();x.translate(X+42.5,Y+g/2);x.rotate(S.sp[p]*3);if(!done)box(-38,-g/2+9,76,g-9,16,'#3b0d0a55');box(-38,-g/2+4,76,g-9,16,done?'#63301e':S.l[p]>0?'#8b8399':i%2?COL[p]:p?'#ff6a57':'#ffd95e');if(!done)txt(v,0,0,34,ON[p]);x.restore()});box(14,h-16,W-28,8,4,'#2e120a');box(14,h-16,Math.max(8,(W-28)*(S.n[p]-1)/12),8,4,SUN)})},
  art:()=>bgr('#4a2012')+[3,1,4,2,6,5].map((n,i)=>`<rect x="${16+i%3*44}" y="${10+(i/3|0)*40}" width="40" height="35" rx="9" fill="${n===1?SUN:i%2?RED:YEL}"/><text x="${36+i%3*44}" y="${36+(i/3|0)*40}" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="24" fill="${n===1||i%2===0?INK:'#fff'}">${n}</text>`).join('')},
+
+{id:'cards',c:'Quick',name:'Card storm',goal:2,bg:'#0f6b5c',how:'No turns, just speed. Tap a card that is one higher or one lower than a middle pile. Stars go on anything. Four quick cards in a row freeze your rival. First to get rid of 15 cards wins.',keys:'mouse',
+ init(){const d=()=>{const q=[];for(let i=0;i<14;i++)q.push(1+i%9);q.push(0);return shuf(q)};S.dk=[d(),d()];S.h=S.dk.map(q=>q.splice(0,5));S.c=[1+Math.random()*9|0,1+Math.random()*9|0];S.sh=S.c.slice();S.fl=[];S.fz=[0,0];S.no=[0,0];S.bad=[-1,-1];S.cb=[0,0];S.ct=[0,0];S.idle=[0,0];S.st=0;S.dl=[0,0];S.bt=[0,1].map(()=>rnd(.9,1.5));S.sw=0},
+ fits:(v,c)=>v===0||c===0||Math.abs(v-c)===1||Math.abs(v-c)===8,
+ slot:(p,i)=>{const a=40+i*70,b=H/2-64;return p?[W-a,H/2-b]:[a,H/2+b]},
+ pile:i=>[W/2+(i?58:-58),H/2],
+ can(p){return S.h[p].findIndex(v=>v!=null&&(this.fits(v,S.c[0])||this.fits(v,S.c[1])))},
+ left:p=>S.dk[p].length+S.h[p].filter(v=>v!=null).length,
+ hit(p,i){const v=S.h[p][i];if(phase!=='play'||v==null||S.fz[p]>0||S.no[p]>0||S.sw>0)return;const k=[0,1].filter(j=>this.fits(v,S.c[j]));
+  if(!k.length){S.no[p]=.45;S.bad[p]=i;S.cb[p]=0;return sfx('foul')}
+  const j=k.length>1&&S.h[p].some((u,n)=>n!==i&&u!=null&&this.fits(u,S.c[0]))?1:k[0],[a,b]=this.slot(p,i),[X,Y]=this.pile(j);S.c[j]=v;S.fl.push({a,b,X,Y,t:0,v,p,j});S.h[p][i]=S.dk[p].length?S.dk[p].pop():null;S.dl[p]=1;S.idle[p]=0;
+  S.cb[p]=S.ct[p]>0?S.cb[p]+1:1;S.ct[p]=1.5;sfx('pad',S.cb[p]*2+3);
+  if(S.cb[p]===4){S.cb[p]=0;S.fz[1-p]=1.3;sfx('star');jolt(8);say('Storm!',W/2,p?H*.36:H*.64,p,SUN,42)}
+  if(!this.left(p))point(p);else if(this.left(p)===3){say('3 left!',W/2,p?H*.64:H*.36,1-p,'#fff',30);sfx('match')}},
+ down(p,X,Y){let m=62,k=-1;for(let i=0;i<5;i++){const[a,b]=this.slot(p,i),d=hyp((a-X)*1.25,(b-Y)*.8);if(d<m){m=d;k=i}}if(k>=0)this.hit(p,k)},
+ step(dt){for(const f of S.fl)if((f.t+=dt/.13)>=1){f.d=1;S.sh[f.j]=f.v;burst(f.X,f.Y,6,[COL[f.p],'#fff'],150,.3)}S.fl=S.fl.filter(f=>!f.d);
+  if(S.sw>0){if((S.sw-=dt)<=0)S.sh=S.c.slice();return}
+  for(const p of[0,1]){S.fz[p]-=dt;S.no[p]-=dt;S.ct[p]-=dt;S.idle[p]+=dt;const L=bots[p];if(L>=0&&S.fz[p]<=0&&(S.bt[p]-=dt)<=0){S.bt[p]=[1.75,1.2,.82,.56][L]*rnd(.7,1.35);const o=[0,1,2,3,4].filter(i=>S.h[p][i]!=null&&(this.fits(S.h[p][i],S.c[0])||this.fits(S.h[p][i],S.c[1])));
+    if(o.length){const n=i=>S.h[p].filter((u,q)=>q!==i&&u!=null&&this.fits(u,S.h[p][i])).length-(S.h[p][i]===0?1.5:0);this.hit(p,L>1?o.sort((a,b)=>n(b)-n(a))[0]:pick(o));if(phase!=='play')return}}}
+  if(this.can(0)<0&&this.can(1)<0){if((S.st+=dt)>.7){S.st=0;S.sw=.45;let n=0;do S.c=[1+Math.random()*9|0,1+Math.random()*9|0];while(this.can(0)<0&&this.can(1)<0&&n++<40);S.idle=[0,0];S.ct=[0,0];sfx('roll');say('New piles!',W/2,H/2,0,'#fff',28)}}else S.st=0},
+ draw(){box(W/2-112,H/2-64,224,128,24,'#0b5347');for(const j of[0,1]){const[a,b]=this.pile(j),f=S.sw>0?Math.abs(Math.cos(S.sw/.45*Math.PI)):1;x.save();x.translate(a,b);x.scale(Math.max(.06,f),1);card(0,0,76,108,S.sw>.22?S.sh[j]:S.sw>0?S.c[j]:S.sh[j],'#fff',true,j?.04:-.04);x.restore()}
+  for(const p of[0,1])for(let i=0;i<5;i++){const v=S.h[p][i];if(v==null)continue;const[a,b]=this.slot(p,i),ok=this.fits(v,S.c[0])||this.fits(v,S.c[1]),hint=bots[p]<0&&S.idle[p]>3.5&&i===this.can(p)&&S.sw<=0,s=p?-1:1;card(a+(S.no[p]>0&&S.bad[p]===i?Math.sin(S.no[p]*60)*5:0),b-(hint?s*Math.abs(Math.sin(performance.now()/200))*10:0),64,90,v,COL[p],false,p?Math.PI:0);if(S.fz[p]>0){x.globalAlpha=.7;box(a-32,b-45,64,90,11,'#a9e4ff');x.globalAlpha=1}}
+  for(const f of S.fl){const e=Math.min(1,f.t);card(f.a+(f.X-f.a)*e,f.b+(f.Y-f.b)*e,70,99,f.v,COL[f.p],false,(f.p?Math.PI:0)*(1-e)+e*.3)}
+  for(const p of[0,1])side(p,h=>{pill(this.left(p)+' left',W-48,h-126,COL[p],'#fff',17);if(S.fz[p]>0)txt('Frozen',W/2,h-126,28,'#fff');else for(let i=0;i<4;i++)disc(22+i*17,h-126,6,i<(S.ct[p]>0?S.cb[p]:0)?SUN:'#0b5347')})},
+ art:()=>bgr('#0f6b5c')+[[36,54,-14,4,YEL],[68,46,-4,5,'#fff'],[100,46,6,6,'#fff'],[130,54,15,7,RED]].map(q=>`<g transform="translate(${q[0]} ${q[1]}) rotate(${q[2]})"><rect x="-19" y="-27" width="38" height="54" rx="7" fill="${q[4]}"/><rect x="-16" y="-24" width="32" height="48" rx="5" fill="${PAPER}"/><text y="11" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="31" fill="${INK}">${q[3]}</text></g>`).join('')+'<path d="M84 6l-9 15h8l-4 13 13-17h-8l5-11z" fill="#25cdb4"/>'},
 
 {id:'rope',c:'Quick',name:'Rope rumble',goal:2,bg:'#5fae3c',how:'Tap when the marker crosses your bright zone. Dead centre pulls double. A bad tap makes you slip.',keys:'up arrow or W',
  init(){S.r=0;S.t=0;S.z=[.3,.7].map(()=>rnd(.25,.75));S.l=[0,0];S.m=0;S.d=1;S.g=[null,null];S.k=[0,0]},
