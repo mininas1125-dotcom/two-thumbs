@@ -92,7 +92,7 @@ h1{font-size:clamp(36px,10vw,52px)}
 <h2>How it works</h2>
 <ol class="steps"><li><b>Duel</b>A quick game, picked at random from 29.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
 <h2>Your own forfeits</h2><p class="sub">Things people can do right now, in 20 seconds. They stay on this phone.</p>
-<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver">Test version 9</p>
+<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver">Test version 10</p>
 </div></div></section>
 <section id="t-games" class="tab floor" hidden><div class="in">
 <h1>Games</h1>
@@ -408,15 +408,17 @@ const games=[
  art:f=>`<rect width="160" height="96" fill="#b5322a"/><ellipse cx="80" cy="56" rx="70" ry="46" fill="#6e1712"/><ellipse cx="80" cy="52" rx="62" ry="39" fill="#ffe0ae"/>${f(59,46,23,0)}${f(105,46,23,1)}`},
 
 {id:'trails',c:'Action',name:'Light trails',goal:3,bg:INK,how:'Swipe to turn. Your own line and the walls are safe. Trap your rival: whoever hits the other line loses. Bubbles wipe the board or turn you into a ghost.',keys:'arrow keys or WASD',
- init(){pows();const A=this.area();S.s=[{x:rnd(130,230),y:A.b-50,a:-Math.PI/2},{x:rnd(130,230),y:A.t+50,a:Math.PI/2}].map(s=>({...s,pts:[],d:0,g:0}));S.bt=[0,0];S.bj=[[0,-1],[0,1]];S.t=0},
+ init(){pows();const A=this.area();/* opposite corners, running along their own edge, so nobody starts on a collision course */
+  S.s=[{x:50,y:A.b-40,a:0},{x:W-50,y:A.t+40,a:Math.PI}].map(s=>({...s,pts:[],d:0,g:0}));S.bt=[0,0];S.bj=[[1,0],[-1,0]];S.t=0},
+ first:'Swipe to start',
  area:()=>({l:8,r:W-8,t:86,b:H-86}),
  wall(X,Y){const A=this.area();return X<A.l+7||X>A.r-7||Y<A.t+7||Y>A.b-7},
  /* only the rival's line is dangerous */
  cut(X,Y,p,q=36){if(has(p,'ghost'))return false;for(const o of S.s[1-p].pts)if(o&&(o.x-X)**2+(o.y-Y)**2<q)return true;return false},
  ray(s,p,a,far){const c=Math.cos(a),d=Math.sin(a);for(let i=8;i<far;i+=6)if(this.wall(s.x+c*i,s.y+d*i))return i+(far-i)*.3;else if(this.cut(s.x+c*i,s.y+d*i,p,64))return i;return far},
- go(p,a){const s=S.s[p];if(Math.abs(Math.cos(a-s.a))>.5)return;s.a=a;s.pts.push({x:s.x,y:s.y});sfx('tock',p?480:560)},
+ go(p,a){const s=S.s[p];if(Math.cos(a-s.a)>.5)return;s.a=a;if(S.t)s.pts.push({x:s.x,y:s.y});sfx('tock',p?480:560)},
  /* every short swipe sets a new heading; the finger can stay down */
- move(p,X,Y,o){const a=X-o.sx,b=Y-o.sy;if(hyp(a,b)<16)return;o.sx=X;o.sy=Y;if(phase==='play')this.go(p,Math.abs(a)>Math.abs(b)?(a>0?0:Math.PI):(b>0?Math.PI/2:-Math.PI/2))},
+ move(p,X,Y,o){const a=X-o.sx,b=Y-o.sy;if(hyp(a,b)<10)return;o.sx=X;o.sy=Y;if(phase!=='play'&&phase!=='count')return;touched[p]=1;this.go(p,Math.abs(a)>Math.abs(b)?(a>0?0:Math.PI):(b>0?Math.PI/2:-Math.PI/2))},
  step(dt){powStep(dt,['wipe','ghost'],o=>S.s.findIndex(s=>hyp(s.x-o.x,s.y-o.y)<28),110);S.t+=dt;const v=Math.min(200,78+S.t*2.4);
   S.s.forEach((s,p)=>{const L=bots[p];
    if(L>=0){if((S.bt[p]-=dt)<=0){S.bt[p]=[.34,.22,.13,.07][L];const far=[40,62,130,230][L],e=S.s[1-p],tx=e.x+Math.cos(e.a)*70,ty=e.y+Math.sin(e.a)*70,D=hyp(tx-s.x,ty-s.y)||1;let b=-1e9,k=s.a;
@@ -475,9 +477,9 @@ const games=[
  art:f=>`<rect width="160" height="96" fill="#3f1c10"/>${[0,1,2,3,4,5].map(i=>`<rect x="${29+i%3*35}" y="${14+(i/3|0)*35}" width="32" height="32" rx="8" fill="${PAPER}"/>`).join('')}${f(45,30,12,0)}${f(80,30,12,1)}${f(80,65,12,0)}<g opacity=".35">${f(115,65,12,1)}</g>`}
 ];
 </script>
-<script src="more.js?v=9"></script>
-<script src="demo.js?v=9"></script>
-<script src="party.js?v=9"></script>
+<script src="more.js?v=10"></script>
+<script src="demo.js?v=10"></script>
+<script src="party.js?v=10"></script>
 <script>
 /* big scores in the field, each facing its player */
 function big(c,edge){const o=edge?Math.min(52,(H/2-156)/2-14):H*.27;const e=Math.max(26,o);
@@ -487,7 +489,7 @@ function draw(){
   x.setTransform(K,0,0,K,0,0);x.fillStyle=G.bg;x.fillRect(0,0,W,H);x.save();x.beginPath();x.rect(0,0,W,H);x.clip();if(shake)x.translate(rnd(-1,1)*shake,rnd(-1,1)*shake);G.draw();
   if(phase==='count'){disc(W/2,H/2,46,INK);const n=Math.ceil(tm/.55);const u=1-(tm%.55)/.55;txt(n,W/2,H/2+2,54+Math.max(0,30-u*110),SUN)}
   if(phase==='point'){const y=G.id==='snap'?null:H/2;if(y!=null){box(20,y-34,W-40,68,20,S.msg?INK:COL[lastScorer]);txt(S.msg||NAME[lastScorer]+' scores',W/2,y+1,32,S.msg?'#fff':ON[lastScorer],!S.msg&&lastScorer&&bots[1]<0)}}
-  if(phase==='play')for(const p of waitFor()){const y=p?H*.2:H*.8,z=1+Math.sin(performance.now()/180)*.04;x.save();x.translate(W/2,y);if(p)x.rotate(Math.PI);x.scale(z,z);box(-118,-28,236,56,28,INK);box(-114,-24,228,48,24,COL[p]);txt('Touch to start',0,2,28,ON[p]);x.restore()}
+  if(phase==='play')for(const p of waitFor()){const y=p?H*.2:H*.8,z=1+Math.sin(performance.now()/180)*.04;x.save();x.translate(W/2,y);if(p)x.rotate(Math.PI);x.scale(z,z);box(-118,-28,236,56,28,INK);box(-114,-24,228,48,24,COL[p]);txt(G.first||'Touch to start',0,2,28,ON[p]);x.restore()}
   if(phase==='over'){const w=score[0]>score[1]?0:1;box(14,H/2-44,W-28,88,24,COL[w]);txt(NAME[w]+' wins!',W/2,H/2+2,46,ON[w],w&&bots[1]<0)}
   fxDraw();x.restore();
 }
@@ -498,7 +500,7 @@ let touched=[0,0];
 const waitFor=()=>LIVE.has(G.id)?[0,1].filter(p=>bots[p]<0&&!touched[p]):[];
 function tick(dt){
   if(phase==='count'){tm-=dt;const n=Math.ceil(tm/.55);if(n!==pc){pc=n;sfx(n?'count':'go')}if(tm<=0)phase='play'}
-  else if(phase==='play'){for(const o of ptr.values())touched[o.p]=1;if(!waitFor().length)G.step(dt)}
+  else if(phase==='play'){if(!G.first)for(const o of ptr.values())touched[o.p]=1;if(!waitFor().length)G.step(dt)}
   else if(phase==='point'){tm-=dt;if(tm<=0){if(Math.max(...score)>=goalOf(G))over();else{mood[0]=mood[1]=0;touched=[0,0];G.init();phase='count';tm=.55;pc=1;if(Math.max(...score)===goalOf(G)-1&&!mp){mp=true;tm=1.1;pc=2;sfx('match');say('Match point!',W/2,H*.7,0,SUN,36);if(bots[1]<0)say('Match point!',W/2,H*.3,1,SUN,36)}}}}
 }
 function loop(t){
@@ -509,7 +511,7 @@ function loop(t){
 /* ---------- input ---------- */
 const at=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H}};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!G)return;const o=at(e);o.p=bots[1]>=0?0:o.y<H/2?1:0;
-  try{cv.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,o);o.sx=o.x;o.sy=o.y;held[o.p]++;touched[o.p]=1;G.drag?.call(G,o.p,o.x,o.y);G.down?.call(G,o.p,o.x,o.y,o);G.press?.call(G,o.p);G.tap?.call(G,o.x,o.y)});
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,o);o.sx=o.x;o.sy=o.y;held[o.p]++;if(!G.first)touched[o.p]=1;G.drag?.call(G,o.p,o.x,o.y);G.down?.call(G,o.p,o.x,o.y,o);G.press?.call(G,o.p);G.tap?.call(G,o.x,o.y)});
 cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o||!G)return;Object.assign(o,at(e));G.move?.call(G,o.p,o.x,o.y,o);G.drag?.call(G,o.p,o.x,o.y)});
 const lift=e=>{const o=ptr.get(e.pointerId);if(o){held[o.p]=Math.max(0,held[o.p]-1);ptr.delete(e.pointerId);if(e.type==='pointerup')G?.up?.call(G,o.p,o.x,o.y,o)}};
 for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,lift);
