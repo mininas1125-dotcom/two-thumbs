@@ -2,7 +2,7 @@
    The demo keeps its own state and is swapped in and out each frame, so a paused match is never touched. */
 const TIP={
 hockey:'Drag your striker. Knock the puck into the far goal.',rally:'Slide your paddle. Don’t let the ball past.',sumo:'Hold to charge the way you face. Shove them out.',
-trails:'Swipe to turn. Make your rival hit your line.',snap:'Tap only when the star shows.',fade:'Get three in a row. You only keep three pieces.',
+trails:'Swipe to turn. Don’t hit any line, even your own.',snap:'Tap only when the star shows.',fade:'Get three in a row. You only keep three pieces.',
 drop:'Tap a column. Line up four before the floor opens.',flip:'Trap rival pieces to flip them. Most squares wins.',chain:'Tap your tiles. Full ones burst and take over.',
 boxes:'Tap a line. Close a box to claim it.',heist:'Tap two cards to find matching hats.',dice:'Roll to grow the pot. Bank it before a bomb.',
 blitz:'Tap the right answer first.',odd:'Tap the one that’s different.',bonk:'Bonk your rival’s face, never your own.',count:'Tap 1 to 12 in order. Be first.',
