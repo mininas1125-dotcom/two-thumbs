@@ -1,0 +1,5 @@
+{
+  "note": "Fill in all four IDs from AdMob to switch ads on. While any is empty the ads SDK is left out of the app completely.",
+  "ios": { "appId": "", "interstitial": "" },
+  "android": { "appId": "", "interstitial": "" }
+}

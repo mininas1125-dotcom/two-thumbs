@@ -1,0 +1,92 @@
+name: Build Android app
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'production (.aab for Google Play) or apk (to install on a phone directly)'
+        default: production
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Check Expo token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add your Expo access token as the repository secret EXPO_TOKEN first."
+            exit 1
+          fi
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+
+      - name: Read app settings
+        run: |
+          echo "BUNDLE_ID=$(jq -r .id config/brand.json)" >> "$GITHUB_ENV"
+          echo "APP_NAME=$(jq -r .name config/brand.json)" >> "$GITHUB_ENV"
+          echo "APP_SLUG=$(jq -r .slug config/brand.json)" >> "$GITHUB_ENV"
+
+      - name: Bundle latest web app into the app
+        run: node scripts/embed-web.js
+
+      - name: Link Expo project (first run only)
+        run: |
+          if [ -z "$(jq -r .projectId config/eas-project.json)" ]; then
+            D="$RUNNER_TEMP/link" && mkdir -p "$D"
+            jq -n --arg n "$APP_NAME" --arg s "$APP_SLUG" '{expo:{name:$n,slug:$s,owner:"mininas1125s-team"}}' > "$D/app.json"
+            echo '{"name":"link","version":"1.0.0","dependencies":{"expo":"~58.1.4"}}' > "$D/package.json"
+            (cd "$D" && git init -q && eas init --non-interactive --force)
+            ID=$(jq -r '.expo.extra.eas.projectId // empty' "$D/app.json")
+            [ -n "$ID" ] || { echo "::error::Expo did not return a project ID."; exit 1; }
+            jq -n --arg id "$ID" '{projectId:$id}' > config/eas-project.json
+            git config user.name "store-build-bot"
+            git config user.email "store-build-bot@users.noreply.github.com"
+            git add config/eas-project.json
+            git commit -m "Link Expo project"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Build Android App Bundle (.aab)
+        run: |
+          eas build --platform android --profile ${{ inputs.profile || 'production' }} --non-interactive --wait --json > build.json
+          cat build.json
+
+      - name: Download the .aab
+        run: |
+          URL=$(jq -r '.[0].artifacts.buildUrl // .[0].artifacts.applicationArchiveUrl' build.json)
+          echo "Build file: $URL"
+          curl -fsSL "$URL" -o "game.${URL##*.}"
+          ls -l game.*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-app
+          path: app/game.*
+          retention-days: 30

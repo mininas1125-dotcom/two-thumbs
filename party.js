@@ -52,7 +52,7 @@ function partyJudge(ok){
   halves(p=>`<h3>${ok?(p===l?'Brave! Well done':'Applause, please'):(p===l?'Chicken!':'Free point for you')}</h3>${tally(p)}${p===L.w?`<div class="row">${pt('next','Next duel','ok')}</div>`:''}`);
 }
 function partyEnd(){
-  const L=party;halves(p=>`<h3>${p===L.w?'Party champion':'What a sport'}</h3>${tally(p)}<p>Forfeits done: ${L.done[p]}<br>Chickened out: ${L.no[p]}</p>${p===L.w?`<div class="row"><button data-act="home">All games</button>${pt('again','New party','ok')}</div>`:''}`);
+  const L=party;halves(p=>`<h3>${p===L.w?'Party champion':'What a sport'}</h3>${tally(p)}<p>Forfeits done: ${L.done[p]}<br>Chickened out: ${L.no[p]}</p>${p===L.w?`<div class="row"><button data-act="home">All games</button>${pt('share','Share')}${pt('again','New party','ok')}</div>`:''}`);
 }
 function partyTap(b){
   const k=b.dataset.pt,L=party;if(!L)return;
@@ -61,7 +61,9 @@ function partyTap(b){
   if(k==='go')return partyTimer();
   if(k==='deal'){L.note={p:1-L.w,t:L.card[0]};L.done[1-L.w]++;return partyNext()}
   if(k==='yes'||k==='no')return partyJudge(k==='yes');
-  if(k==='next')return partyNext();if(k==='again')return partyStart(L.goal);
+  if(k==='next')return partyNext();if(k==='again'){adBreak();return partyStart(L.goal)}
+  if(k==='share'){const l=1-L.w,t=`I won ${L.s[L.w]} : ${L.s[l]} at Two Thumbs. My rival did ${L.done[l]} forfeit${L.done[l]===1?'':'s'}${L.no[l]?` and chickened out of ${L.no[l]}`:''}. Who’s next?`;
+    if(APP)return tell('share',{text:t});const u=location.href.split('#')[0];if(navigator.share)return navigator.share({text:t,url:u}).catch(()=>{});navigator.clipboard?.writeText(t+' '+u).then(()=>b.textContent='Copied').catch(()=>{})}
 }
 /* set-up screen */
 function partyList(){$('pl').innerHTML=P.own_f.map((t,i)=>`<li><span>${esc(t)}</span><button data-rm="${i}" aria-label="Remove ${esc(t)}">Remove</button></li>`).join('')}

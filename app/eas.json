@@ -1,0 +1,9 @@
+{
+  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
+  "build": {
+    "production": { "autoIncrement": true, "android": { "buildType": "app-bundle" } },
+    "ios-store": { "extends": "production", "credentialsSource": "local" },
+    "apk": { "extends": "production", "distribution": "internal", "android": { "buildType": "apk" } }
+  },
+  "submit": { "production": {} }
+}
