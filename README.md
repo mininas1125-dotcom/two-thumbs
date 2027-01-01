@@ -1,2 +1,2 @@
 # two-thumbs
-Two Thumbs Mini Games
+Thumb Dare: quick duels for two people on one phone

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Two Thumbs duel games</title>
-<meta name="claude:search" content="Two Thumbs is a set of thirty quick two-player duels on one phone: air hockey, tanks, football, bomb tag, dice, cards, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a party mode where the loser does an instant forfeit, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
+<title>Thumb Dare duel games</title>
+<meta name="claude:search" content="Thumb Dare is a set of thirty quick two-player duels on one phone: air hockey, tanks, football, bomb tag, dice, cards, memory, board and reaction games, each with a twist. Two people sit at opposite ends of the screen, or one person plays a bot at four levels. It has music, sound effects, power-ups, a party mode where the loser does an instant forfeit, a daily duel, and mastery stars and coins that unlock hats. Bold yellow versus red cartoon look. Also called a party game, 1v1 mini games, local multiplayer or offline games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
@@ -86,13 +86,13 @@ h1{font-size:clamp(36px,10vw,52px)}
 <g id="tr" transform="translate(302 166) rotate(189)"></g>
 </svg><div class="fan" aria-hidden="true"><i>?</i><i id="tease"></i><i>?</i></div></div>
 <div class="floor"><div class="in">
-<h1>Two Thumbs</h1><p class="sub">Lose a duel. Do a forfeit. Right now.</p>
+<h1>Thumb Dare</h1><p class="sub">Lose a duel. Do a forfeit. Right now.</p>
 <button id="go">Play party</button>
 <div class="duo"><div class="seg" id="len"><button data-v="3">First to 3</button><button data-v="5">First to 5</button></div><div class="seg" id="quiet"><button data-v="0">Go loud</button><button data-v="1">Quiet</button></div></div>
 <h2>How it works</h2>
 <ol class="steps"><li><b>Duel</b>A quick game, picked at random from thirty.</li><li><b>Forfeit</b>The loser picks a mystery card and does it on the spot.</li><li><b>Judge</b>The winner decides. Chicken out and they get a free point.</li></ol>
 <h2>Your own forfeits</h2><p class="sub">Things people can do right now, in 20 seconds. They stay on this phone.</p>
-<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver"><span id="ver">Test version 14</span><br><a href="https://mininas1125-dotcom.github.io/two-thumbs/privacy.html">Privacy</a> &nbsp; <a href="https://mininas1125-dotcom.github.io/two-thumbs/support.html">Help</a></p>
+<form id="pf"><input id="pi" maxlength="70" autocomplete="off" aria-label="Your forfeit" placeholder="Sing the last song you heard"><button class="y">Add</button></form><ul id="pl"></ul><p class="ver"><span id="ver">Test version 15</span><br><a href="https://mininas1125-dotcom.github.io/two-thumbs/privacy.html">Privacy</a> &nbsp; <a href="https://mininas1125-dotcom.github.io/two-thumbs/support.html">Help</a></p>
 </div></div></section>
 <section id="t-games" class="tab floor" hidden><div class="in">
 <h1>Games</h1>
@@ -498,9 +498,9 @@ const games=[
  art:f=>`<rect width="160" height="96" fill="#3f1c10"/>${[0,1,2,3,4,5].map(i=>`<rect x="${29+i%3*35}" y="${14+(i/3|0)*35}" width="32" height="32" rx="8" fill="${PAPER}"/>`).join('')}${f(45,30,12,0)}${f(80,30,12,1)}${f(80,65,12,0)}<g opacity=".35">${f(115,65,12,1)}</g>`}
 ];
 </script>
-<script src="more.js?v=14"></script>
-<script src="demo.js?v=14"></script>
-<script src="party.js?v=14"></script>
+<script src="more.js?v=15"></script>
+<script src="demo.js?v=15"></script>
+<script src="party.js?v=15"></script>
 <script>
 /* big scores in the field, each facing its player */
 function big(c,edge){const o=edge?Math.min(52,(H/2-156)/2-14):H*.27;const e=Math.max(26,o);

@@ -1,4 +1,4 @@
-/* Two Thumbs: 24 more duels. Loaded after the engine in index.html and before the home screen is drawn. */
+/* Thumb Dare: 24 more duels. Loaded after the engine in index.html and before the home screen is drawn. */
 /* ---------- extra sounds ---------- */
 Object.assign(SF,{
   shot:()=>{tone(700,.12,'square',.1,160);hiss(.05,.15,'highpass',2500)},

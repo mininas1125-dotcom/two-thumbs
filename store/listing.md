@@ -1,16 +1,16 @@
-# Lose Face: store listing
+# Thumb Dare: store listing
 
-Working name. To change it, edit `app/config/brand.json` before the first upload. The `id` can never change after that.
+The name lives in `app/config/brand.json`. The `id` there can never change after the first upload.
 
 ## App Store
 
-- **Name:** Lose Face: 2 Player Party
+- **Name:** Thumb Dare: 2 Player Games
 - **Subtitle:** Duel. Lose. Do the dare.
 - **Category:** Games, then Casual and Family
 - **Age rating:** answer "None" to every content question. The app has no ads, chat, web browsing or user accounts.
 - **App privacy:** Data Not Collected
 - **Price:** Free
-- **Keywords:** `two player,forfeit,friends,couples,offline,duel,mini games,versus,1v1,family,truth,challenge,funny`
+- **Keywords:** `two,party,forfeit,friends,couples,offline,mini,versus,1v1,family,truth,challenge,funny,battle`
 - **Promotional text:** Thirty quick duels for two people and one phone. Lose, and you pick a mystery card and do what it says. Right now.
 - **Privacy policy:** https://mininas1125-dotcom.github.io/two-thumbs/privacy.html
 - **Support:** https://mininas1125-dotcom.github.io/two-thumbs/support.html
@@ -19,7 +19,7 @@ Working name. To change it, edit `app/config/brand.json` before the first upload
 
 ## Google Play
 
-- **Name:** Lose Face: 2 Player Party
+- **Name:** Thumb Dare: 2 Player Games
 - **Short description:** Duel a friend on one phone. The loser does a silly forfeit, right now.
 - **Category:** Game, Casual
 - **Target age:** 13 and over
@@ -49,4 +49,4 @@ Play the bot at four levels and collect 120 stars.
 EASY TO START
 Every game shows a short demo first. No sign-up. No internet needed. No ads.
 
-Who's going to lose face tonight?
+Thumbs ready? Dare you.
